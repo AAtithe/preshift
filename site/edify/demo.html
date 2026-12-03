@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Edify Rota live demo</title>
+    <meta name="description" content="Try Edify Rota on a sample group of three London sites. No sign-up." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b1f36%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22%23ff0058%22/%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#0b1f36" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" />
+    <style>
+      :root {
+        --bg: #faf2e6; --surface: #ffffff; --border: #eadfcf; --text: #0b1f36; --muted: #5f6b7a;
+        --accent: #0b1f36; --accent-text: #ffffff; --pink: #f6005c; --good-bg: #e3f1e8;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #07162a; --surface: #0b1f36; --border: #1b3048; --text: #faf2e6; --muted: #a39a8d;
+          --accent: #faf2e6; --accent-text: #0b1f36; --pink: #ff4d8b; --good-bg: #1d3326;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+        background: var(--bg); color: var(--text);
+        font: 15px/1.5 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main { width: min(480px, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+      .brand { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; }
+      .mark { width: 32px; height: 32px; border-radius: 7px; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; font-weight: 700; }
+      .name { font-weight: 700; font-size: 18px; }
+      .sub { color: var(--muted); font-size: 12px; }
+      h1 { font-size: 20px; margin: 0 0 8px; }
+      p { margin: 0 0 14px; }
+      ul { margin: 0 0 18px; padding-left: 18px; }
+      li { margin-bottom: 6px; }
+      .button { display: block; width: 100%; font: inherit; text-align: center; font-weight: 600; padding: 12px; border: 0; border-radius: 999px; background: var(--pink); color: #ffffff; cursor: pointer; }
+      form { margin: 0; }
+      .msg { font-size: 13px; padding: 8px 10px; border-radius: 8px; margin-bottom: 14px; background: var(--good-bg); }
+      .alt { display: block; text-align: center; margin-top: 12px; color: var(--accent); font-weight: 600; }
+      .foot { color: var(--muted); font-size: 12px; margin: 16px 0 0; }
+      .foot a { color: inherit; }
+      .logo { height: 34px; width: auto; display: block; color: var(--text); margin-left: -10px; }
+      .brand > div { padding-left: 12px; border-left: 1px solid var(--border); }
+      main { box-shadow: 0 1px 2px rgb(11 31 54 / 0.05), 0 18px 40px -24px rgb(11 31 54 / 0.35); border-top: 3px solid var(--pink); }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg class="logo" role="img" aria-label="Edify" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1164.94 347.52'><g><path fill='currentColor' d='M342.79,235.13h-78.14c-1.42,0-2.56-1.15-2.56-2.56v-30.15c0-1.42,1.15-2.56,2.56-2.56h67.2c1.42,0,2.56-1.15,2.56-2.56v-46.73c0-1.42-1.15-2.56-2.56-2.56h-67.2c-1.42,0-2.56-1.15-2.56-2.56v-29.8c0-1.42,1.15-2.56,2.56-2.56h76.72c1.42,0,2.56-1.15,2.56-2.56v-52.02c0-1.42-1.15-2.56-2.56-2.56h-144.45c-1.42,0-2.56,1.15-2.56,2.56v231.23c0,1.42,1.15,2.56,2.56,2.56h145.87c1.42,0,2.56-1.15,2.56-2.56v-52.02c0-1.42-1.15-2.56-2.56-2.56Z'/><rect fill='currentColor' x='581.03' y='55.93' width='67.73' height='236.35' rx='2.56' ry='2.56'/><path fill='currentColor' d='M828.17,55.93h-152.65c-1.42,0-2.56,1.15-2.56,2.56v231.23c0,1.42,1.15,2.56,2.56,2.56h62.6c1.42,0,2.56-1.15,2.56-2.56v-72.13c0-1.42,1.15-2.56,2.56-2.56h61.84c1.42,0,2.56-1.15,2.56-2.56v-53.79c0-1.42-1.15-2.56-2.56-2.56h-61.84c-1.42,0-2.56-1.15-2.56-2.56v-36.5c0-1.42,1.15-2.56,2.56-2.56h84.92c1.42,0,2.56-1.15,2.56-2.56v-53.43c0-1.42-1.15-2.56-2.56-2.56Z'/><path fill='currentColor' d='M1071.66,55.93h-69.25c-1.02,0-1.94.6-2.35,1.54l-38.83,88.94c-.9,2.06-3.84,2.05-4.71-.03l-37.41-88.87c-.4-.95-1.33-1.57-2.36-1.57h-68.67c-1.88,0-3.12,1.96-2.31,3.66l75.83,159.2c.35.74.33,1.6-.06,2.32l-36.25,67.4c-.92,1.71.32,3.78,2.26,3.78h64.7c.96,0,1.84-.54,2.28-1.39l119.41-231.23c.88-1.71-.36-3.74-2.28-3.74Z'/><path fill='currentColor' d='M438.05,55.93h-71.35c-1.42,0-2.56,1.15-2.56,2.56v231.23c0,1.41,1.15,2.56,2.56,2.56h71.35c77.26,0,128.76-47.98,128.76-118.18s-51.5-118.18-128.76-118.18ZM506.16,174.1c0,33.41-26.26,60.49-59.67,60.49h-27.76v-120.99h27.76c33.41,0,59.7,27.08,59.7,60.49h-.03Z'/></g><path fill='#ff0058' d='M101.61,155.97c-14.76-12.44-22.52-30.08-21.15-48.56v-51.49s75.87,0,75.87,0v60.27s-33.15.02-33.15.02c-.05,5.41.96,10.55,3.41,15.35,2.87,5.66,7.47,9.93,13.81,12.49,5.2,2.15,10.38,3.21,15.93,4.03v26.7c-19.91.23-40.13-6.32-54.72-18.81Z'/></svg>
+        <div>
+          <div class="name">Rota</div>
+          <div class="sub">Run by WS Payroll and TeamPay</div>
+        </div>
+      </div>
+      <p class="msg" id="busy" hidden>The demo has had a lot of visitors today. Try again tomorrow, or book a demo with us.</p>
+      <p class="msg" id="origin" hidden>Start the demo from this page.</p>
+      <h1>Try Edify Rota</h1>
+      <p>Your own copy of a sample group: two companies, three London sites, real teams, rates and forecasts. No sign-up, and nobody else sees what you change. It is kept apart from every customer's data.</p>
+      <ul>
+        <li>Build a site's week from the sales forecast and watch labour % against target.</li>
+        <li>Edit a shift and see what it really adds, with holiday pay, employer NI and pension.</li>
+        <li>Try to roster something illegal and see the compliance engine stop it.</li>
+        <li>Clock people in at the site, send hours to the TeamPay simulator and run payroll.</li>
+        <li>Post the labour accrual journal, intercompany recharge included.</li>
+      </ul>
+      <form method="post" action="/demo/start">
+        <button class="button" type="submit">Start the demo</button>
+      </form>
+      <a class="alt" href="/walkthrough">Or take the walkthrough first</a>
+      <p class="foot">Your copy is wiped at midnight UK time. Starting the demo signs this browser out of any Edify Rota account. Want to see it on your own sites? <a href="https://edifysystems.io/talk-to-us#book">Talk to us</a>.</p>
+      <p class="foot"><a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/cookies">Cookies</a></p>
+    </main>
+    <script>
+      const error = new URLSearchParams(location.search).get('error');
+      if (error === 'busy' || error === 'origin') document.getElementById(error).hidden = false;
+    </script>
+  </body>
+</html>
