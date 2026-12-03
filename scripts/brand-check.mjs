@@ -31,7 +31,7 @@ for (const root of ['staff', 'kiosk']) {
   outputs.push(path.join(tmp, root));
 }
 // The API: only string literals are read from it, so its comments and names are not counted.
-await esbuild({ entryPoints: ['server/vercel.ts'], outfile: path.join(tmp, 'api', 'index.cjs'), bundle: true, platform: 'node', target: 'node22', format: 'cjs', minify: true, logLevel: 'error', define: { 'process.env.BRAND': '"edify"' } });
+await esbuild({ entryPoints: ['server/vercel.ts'], outfile: path.join(tmp, 'api', 'index.cjs'), bundle: true, platform: 'node', target: 'node22', format: 'cjs', minify: true, logLevel: 'error', define: { __BRAND__: '"edify"' } });
 outputs.push(path.join(tmp, 'api'));
 outputs.push(path.resolve('site', brand));
 

@@ -78,7 +78,7 @@ function brandPlugin(brand: Brand): Plugin {
   };
 }
 
-export default defineConfig(() => {
+export default defineConfig(({ command }) => {
   // One variable, BRAND, chooses the brand for the API and the browser builds alike.
   const brandId = brandIdFrom(process.env.BRAND ?? process.env.VITE_BRAND);
   process.env.VITE_BRAND = brandId;
@@ -102,6 +102,8 @@ export default defineConfig(() => {
 
   return {
     plugins: [react(), brandPlugin(brand)],
+    // Built releases carry only their own brand (src/brand.ts); development and tests read BRAND.
+    define: command === 'build' ? { __BRAND__: JSON.stringify(brandId) } : {},
     server: { proxy },
     preview: { proxy },
     // The Postgres tests run a real database engine in-process (PGlite), which is slow under parallel load.

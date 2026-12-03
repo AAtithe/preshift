@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import type Anthropic from '@anthropic-ai/sdk';
 import { parseTime } from '../engine/bookingImport';
 import { HOLIDAY_COLUMNS, PEOPLE_COLUMNS, SHIFT_COLUMNS, table } from '../engine/externalImport';
@@ -232,7 +233,7 @@ export async function mapColumnsWithAI(client: MessagesClient, kind: ImportKind,
   );
   const tool = {
     name: 'map_columns',
-    description: 'Say which column of the file holds each field Preshift Rota needs. Null where no column holds it.',
+    description: `Say which column of the file holds each field ${BRAND.product} needs. Null where no column holds it.`,
     input_schema: { type: 'object' as const, properties: { ...properties, notes: { type: 'string', description: 'One or two plain sentences for the manager: anything doubtful, and anything the file is missing that the import needs.' } }, required: [...Object.keys(fields), 'notes'], additionalProperties: false },
   };
   const what = {
@@ -245,7 +246,7 @@ export async function mapColumnsWithAI(client: MessagesClient, kind: ImportKind,
       model: ROTA_MODEL,
       max_tokens: 2000,
       system:
-        'You map the columns of a spreadsheet exported from a UK hospitality business\'s old rota, HR or payroll system onto the fields Preshift Rota imports. ' +
+        `You map the columns of a spreadsheet exported from a UK hospitality business's old rota, HR or payroll system onto the fields ${BRAND.product} imports. ` +
         'You see each header and up to four example values. Values in angle brackets are masked as their shape (A a letter, 9 a digit) because they are personal. ' +
         'Map a field only to a column that clearly holds it; when unsure, leave it null and say so in the notes. Never map one column to two fields, except a column holding both date and start time may be the start alone. ' +
         'Pay columns: an hourly figure is a rate, a figure in thousands is a salary. Holiday figures may be in hours or days; say which in the notes. Write in plain British English.',

@@ -43,6 +43,14 @@ export type Brand = {
   demoFirmDomain: string;
   /** The payroll software approved hours go to. */
   payroll: string;
+  /** Wording that differs between brands beyond the names above. */
+  words: {
+    /** The firm's payroll role, and what it does. */
+    payrollRole: string;
+    payrollRoleAbout: string;
+    /** Who runs the close from the labour accrual (feature switch help). */
+    closeRunBy: string;
+  };
   colours: {
     /** The main brand colour: top bar, buttons, the splash. */
     primary: string;
@@ -78,6 +86,11 @@ const PRESHIFT: Brand = {
   securityEmail: 'security@preshift.co.uk',
   demoFirmDomain: 'williamsstanley.example',
   payroll: 'TeamPay',
+  words: {
+    payrollRole: 'WS payroll',
+    payrollRoleAbout: 'Williams, Stanley & Co. payroll bureau: sends approved hours to TeamPay and locks the period.',
+    closeRunBy: 'WS runs the 3-day close',
+  },
   colours: {
     primary: '#003359',
     primaryDeep: '#00263f',
@@ -105,12 +118,17 @@ const EDIFY: Brand = {
   providedBy: 'WS Payroll and TeamPay',
   mailSignoff: 'Edify Rota, run by WS Payroll and TeamPay.',
   siteUrl: 'https://edifysystems.io',
-  // To confirm with Edify before go-live: the mailboxes Edify Rota customers write to.
+  // Edify's own mailboxes, confirmed: Edify contracts with the customer and WS Payroll runs the service.
   helloEmail: 'hello@edifysystems.io',
   supportEmail: 'support@edifysystems.io',
   securityEmail: 'security@edifysystems.io',
   demoFirmDomain: 'wspayroll.example',
   payroll: 'TeamPay',
+  words: {
+    payrollRole: 'WS Payroll bureau',
+    payrollRoleAbout: 'WS Payroll: sends approved hours to TeamPay and locks the period.',
+    closeRunBy: 'The month-end close runs',
+  },
   // Edify's own palette, from edifysystems.io: navy, Edify pink, cream.
   colours: {
     primary: '#0b1f36',
@@ -145,8 +163,19 @@ function currentBrandId(): BrandId {
   return brandIdFrom(fromNode || fromVite);
 }
 
-/** The brand this build ships under. */
-export const BRAND: Brand = BRANDS[currentBrandId()];
+/**
+ * Written in at build time for everything that ships (vite.config.ts and the API bundle in
+ * scripts/build-vercel.mjs define it), so each release carries its own brand and nothing of the
+ * other. Unset in development, tests and scripts, which read the environment instead.
+ */
+declare const __BRAND__: string | undefined;
+
+/** Which brand this build ships under. */
+export const IS_EDIFY: boolean = typeof __BRAND__ !== 'undefined' ? __BRAND__ === 'edify' : currentBrandId() === 'edify';
+export const BRAND_ID: BrandId = (typeof __BRAND__ !== 'undefined' ? __BRAND__ === 'edify' : currentBrandId() === 'edify') ? 'edify' : 'preshift';
+
+/** The brand this build ships under. The test is written out again so a build folds it to one brand. */
+export const BRAND: Brand = (typeof __BRAND__ !== 'undefined' ? __BRAND__ === 'edify' : currentBrandId() === 'edify') ? EDIFY : PRESHIFT;
 
 /** The mark as a complete SVG document, for favicons and images. */
 export const markSvgDocument = (b: Brand = BRAND) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${b.markSvg}</svg>`;

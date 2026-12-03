@@ -1,5 +1,5 @@
 import Fastify, { type FastifyInstance } from 'fastify';
-import { siteDir } from '../src/brand';
+import { BRAND, siteDir } from '../src/brand';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import { authenticate, loadApiKeys, type ApiKey } from './auth';
@@ -201,10 +201,10 @@ export async function buildApp(options: BuildOptions = {}): Promise<{ app: Fasti
   await app.register(swagger, {
     openapi: {
       info: {
-        title: 'Preshift Rota API',
+        title: `${BRAND.product} API`,
         version: '1.0.0',
         description:
-          'Rota, time and attendance, and payroll for UK hospitality. Every Preshift Rota screen runs on this API, ' +
+          `Rota, time and attendance, and payroll for UK hospitality. Every ${BRAND.product} screen runs on this API, ` +
           'and payroll is native to TeamPay: starters, leavers and approved hours flow to TeamPay, and pay runs flow back ' +
           'to reconcile against the labour accrual. Access is role based, scoped by site, and checked for paired duties.\n\n' +
           'Authenticate with `Authorization: Bearer psk_...`, a key a person with the settings permission makes under Settings, API keys, limited to the scopes ' +

@@ -5,6 +5,7 @@ import { parseIcs } from '../../src/engine/events';
 import { readSchoolFeed } from '../../src/engine/school';
 import { addDays } from '../../src/engine/time';
 import type { DailyWeather, LocalEvent, SchoolPeriod, Site } from '../../src/engine/types';
+import { BRAND } from '../../src/brand';
 
 // Outside data the forecast uses: the weather from Open-Meteo, and local events
 // from iCal feeds (stadiums, venues and councils publish these) or Ticketmaster.
@@ -123,7 +124,7 @@ export const publicFetch: Fetch = (async (input: string | URL | Request, init?: 
   const url = new URL(String(input instanceof Request ? input.url : input));
   if (url.protocol !== 'https:') throw new FeedError('Feeds must use https');
   return new Promise<Response>((resolve, reject) => {
-    const req = request(url, { method: 'GET', lookup: guardedLookup, timeout: TIMEOUT_MS, headers: { 'user-agent': 'Preshift Rota/1.0', accept: '*/*' } }, (res) => {
+    const req = request(url, { method: 'GET', lookup: guardedLookup, timeout: TIMEOUT_MS, headers: { 'user-agent': `${BRAND.product}/1.0`, accept: '*/*' } }, (res) => {
       const status = res.statusCode ?? 0;
       // No redirects: a public address must not be able to bounce the server inwards.
       if (status >= 300 && status < 400) {

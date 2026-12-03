@@ -2,6 +2,7 @@ import { workingDayOnOrBefore } from './cashflow';
 import { tipsPayBy } from './tronc';
 import { addDays, ageOn, weekDates, weekStart } from './time';
 import type { DaySales, Department, Dish, DishSales, Employee, Purchase, RotaState, Shift, StockCount, TimeEntry, TipsTaken, TroncScheme } from './types';
+import { BRAND } from '../brand';
 
 /**
  * The demo’s trading history: nine weeks of published rota and clocking up to yesterday, the tips
@@ -188,7 +189,7 @@ export function seedTimeEntries(state: RotaState, today: string): TimeEntry[] {
     const quiet = ratio < 0.96;
     const busy = ratio > 1.03 || ((day === 4 || day === 5) && noise(`busy${key}`) > 0.2);
     const status = date < thisWeek ? ('approved' as const) : ('submitted' as const);
-    const approval = status === 'approved' ? { approvedBy: 'Preshift Rota demo', approvedAt: `${addDays(date, 2)}T10:00:00.000Z` } : {};
+    const approval = status === 'approved' ? { approvedBy: `${BRAND.product} demo`, approvedAt: `${addDays(date, 2)}T10:00:00.000Z` } : {};
 
     for (const s of shifts) {
       const e = state.employees.find((x) => x.id === s.employeeId)!;

@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useCallback, useEffect, useState } from 'react';
 import { formatPence, type Interval, type Quote } from '../engine/pricing';
 import { api, ApiError } from './api';
@@ -33,7 +34,7 @@ interface Billing extends BillingStanding {
 }
 
 const STANDING: Record<Standing, { label: string; tone: string }> = {
-  managed: { label: 'Billed by Williams, Stanley & Co.', tone: 'good' },
+  managed: { label: `Billed by ${BRAND.firm}`, tone: 'good' },
   trial: { label: 'Free trial', tone: 'warn' },
   active: { label: 'Subscribed', tone: 'good' },
   past_due: { label: 'Payment failed', tone: 'bad' },
@@ -117,19 +118,19 @@ export function BillingView({ canSettings }: { canSettings: boolean }) {
         </h2>
         {billing.standing === 'managed' && (
           <p className="small">
-            Your organisation is billed under its engagement with Williams, Stanley & Co., so there is nothing to pay here. Questions
+            Your organisation is billed under its engagement with {BRAND.firm}, so there is nothing to pay here. Questions
             about your fees go to your client partner.
           </p>
         )}
         {billing.engagement && billing.standing !== 'managed' && (
           <p className="small">
-            Moving to billing under your engagement with Williams, Stanley & Co. on {day(billing.engagement.from)}. Your card subscription
-            ends then and is not renewed; the firm bills you from that date. Nothing changes in how you use Preshift Rota.
+            Moving to billing under your engagement with {BRAND.firm} on {day(billing.engagement.from)}. Your card subscription
+            ends then and is not renewed; the firm bills you from that date. Nothing changes in how you use {BRAND.product}.
           </p>
         )}
         {billing.standing === 'trial' && billing.fromEngagement && (
           <p className="small">
-            Your billing under the Williams, Stanley & Co. engagement has ended. To carry on, subscribe by card by{' '}
+            Your billing under the {BRAND.firm} engagement has ended. To carry on, subscribe by card by{' '}
             {day(billing.trialEndsAt)}, in {plural(billing.trialDaysLeft ?? 0, 'day')}. After that, changes pause until you do; everything
             stays readable.
           </p>
@@ -160,7 +161,7 @@ export function BillingView({ canSettings }: { canSettings: boolean }) {
               : `The free trial ended on ${day(billing.trialEndsAt)}.`}{' '}
             {billing.locked
               ? 'Changes are paused until you subscribe. Everything stays readable, and data requests from your staff can still be answered.'
-              : 'Card payments are not set up on this system yet, so nothing is paused. Contact hello@preshift.co.uk and we will invoice you.'}
+              : `Card payments are not set up on this system yet, so nothing is paused. Contact ${BRAND.helloEmail} and we will invoice you.`}
           </p>
         )}
 
@@ -181,7 +182,7 @@ export function BillingView({ canSettings }: { canSettings: boolean }) {
                 {group && (
                   <p className="small">
                     You have {plural(chosen.sites, 'site')}. Groups of more than {billing.pricing?.selfServeMaxSites} sites are on a group plan agreed
-                    with us: email <a href="mailto:hello@preshift.co.uk?subject=Preshift Rota%20group%20plan">hello@preshift.co.uk</a>.
+                    with us: email <a href={`mailto:${BRAND.helloEmail}?subject=${encodeURIComponent(`${BRAND.product} group plan`)}`}>{BRAND.helloEmail}</a>.
                   </p>
                 )}
               </>

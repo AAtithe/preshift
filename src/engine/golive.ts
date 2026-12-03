@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 // Go-live: the path a new customer walks from sign-up to running their week on Preshift Rota, as one plan.
 //
 // Every step is proved by the customer's own data, never ticked by hand, so the plan cannot say a
@@ -183,7 +184,7 @@ const STEPS: StepSpec[] = [
     code: 'sites',
     phase: 'business',
     label: 'Sites with opening hours and a labour target',
-    why: 'The labour target is the line every rota is judged against. Without it Preshift Rota can cost a week but cannot tell you it is too dear.',
+    why: `The labour target is the line every rota is judged against. Without it ${BRAND.product} can cost a week but cannot tell you it is too dear.`,
     how: 'Set-up, Sites: opening hours and the loaded labour target as a share of net sales, for each site.',
     screen: 'setup',
     dueDay: 1,
@@ -207,7 +208,7 @@ const STEPS: StepSpec[] = [
     code: 'team',
     phase: 'team',
     label: 'Load your team',
-    why: 'Nobody can be rostered until they are on Preshift Rota. Pasting the team in from a payroll export takes minutes, not an afternoon.',
+    why: `Nobody can be rostered until they are on ${BRAND.product}. Pasting the team in from a payroll export takes minutes, not an afternoon.`,
     how: 'Set-up, Import: upload the Excel template or an export from your old system, and Shifty maps the columns. Or Set-up, Team: paste a list.',
     screen: 'setup',
     dueDay: 3,
@@ -448,7 +449,7 @@ export function goLivePlan(f: GoLiveFacts): GoLivePlan {
 }
 
 function headlineOf(day: number, length: number, done: number, total: number, live: boolean, next: GoLiveStep | null, late: GoLiveStep[]): string {
-  if (live) return 'You are live: the week is built, published, clocked and measured on Preshift Rota.';
+  if (live) return `You are live: the week is built, published, clocked and measured on ${BRAND.product}.`;
   const when = day < length ? `Day ${day} of ${length}` : `Day ${day}`;
   const pace = late.length ? ` ${late.length} ${late.length === 1 ? 'step is' : 'steps are'} behind the plan.` : ' On plan.';
   return `${when}. ${done} of ${total} steps done.${pace}${next ? ` Next: ${next.label.charAt(0).toLowerCase()}${next.label.slice(1)}.` : ''}`;

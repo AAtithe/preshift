@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { checkFence } from '../engine/clocking';
 import { addDays, formatMinute } from '../engine/time';
@@ -39,7 +40,7 @@ interface NdefReaderLike {
 }
 const NdefReader = (globalThis as unknown as { NDEFReader?: new () => NdefReaderLike }).NDEFReader;
 
-const message = (e: unknown) => (e instanceof ApiError ? e.message : 'Could not reach Preshift Rota. Check the connection and try again.');
+const message = (e: unknown) => (e instanceof ApiError ? e.message : `Could not reach ${BRAND.product}. Check the connection and try again.`);
 
 /**
  * The shift sign-in screen. Runs on a tablet at the site's entrance: staff tap an RFID card on a
@@ -275,7 +276,7 @@ export function ClockView({ state, siteId, today, onSetGeofence, onSetBadge, can
           <span>
             {site.geofence
               ? `Set: ${site.geofence.radiusMetres} m round ${site.geofence.lat.toFixed(5)}, ${site.geofence.lng.toFixed(5)}`
-              : 'Not set. Anyone signed in to Preshift Rota can clock staff in by name from anywhere.'}
+              : `Not set. Anyone signed in to ${BRAND.product} can clock staff in by name from anywhere.`}
           </span>
           <label className="small muted">
             Radius{' '}

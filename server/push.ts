@@ -5,6 +5,7 @@
 
 import { createCipheriv, createECDH, createHmac, createPrivateKey, generateKeyPairSync, randomBytes, sign, type KeyObject } from 'node:crypto';
 import type { Store } from './store';
+import { BRAND } from '../src/brand';
 
 /** One phone (or browser) a person turned notifications on for. */
 export interface PushDevice {
@@ -133,4 +134,4 @@ export async function sendPush(keys: VapidKeys, device: PushDevice, message: Pus
 }
 
 /** Who the push services may contact about this server's pushes, as VAPID asks. */
-export const pushSubject = (env: NodeJS.ProcessEnv = process.env) => env.PRESHIFT_PUSH_CONTACT || 'mailto:support@preshift.co.uk';
+export const pushSubject = (env: NodeJS.ProcessEnv = process.env) => env.PRESHIFT_PUSH_CONTACT || `mailto:${BRAND.supportEmail}`;

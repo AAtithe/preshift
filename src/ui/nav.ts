@@ -1,5 +1,6 @@
 // The management bar: its sections, what each is scoped by, who is offered it, and where you are
 // in the address. App renders it; this file decides it.
+import { BRAND } from '../brand';
 import { weekStart } from '../engine/time';
 import type { Audience, Permission } from '../engine/access';
 import type { Allow } from './permissions';
@@ -140,13 +141,13 @@ export const NAV: NavGroup[] = [
       { id: 'integrations', label: 'Integrations', hint: 'Every connection and its health', scope: 'org', access: { org: ['settings.manage', 'payroll.view'] } },
       { id: 'privacy', label: 'GDPR', hint: 'GDPR requests and the data register', scope: 'org', access: { org: ['privacy.manage'] } },
       // Every client they hold a role in, and adding a new one. The API lists only the caller's own.
-      { id: 'clients', label: 'Clients', hint: 'Every client you hold a role in', scope: 'org', title: 'Williams, Stanley & Co.', access: { org: ['costs.view'], audience: 'ws' } },
+      { id: 'clients', label: 'Clients', hint: 'Every client you hold a role in', scope: 'org', title: `${BRAND.firm}`, access: { org: ['costs.view'], audience: 'ws' } },
       // Every self sign-up's trial, subscription and revenue: WS customer operations only. The API also
       // insists on the organisation that runs Preshift Rota.
-      { id: 'customers', label: 'Customers', hint: 'Trials, subscriptions and revenue', scope: 'org', title: 'Williams, Stanley & Co.', access: { org: ['customers.view'], audience: 'ws' } },
+      { id: 'customers', label: 'Customers', hint: 'Trials, subscriptions and revenue', scope: 'org', title: `${BRAND.firm}`, access: { org: ['customers.view'], audience: 'ws' } },
       { id: 'settings', label: 'Settings', hint: 'Sign-in, keys and organisation settings', scope: 'org', access: { org: ['settings.manage'] } },
       // Which parts of Preshift Rota the organisation uses: sections switched off leave the bar for everyone.
-      { id: 'features', label: 'Features', hint: 'Switch off the parts of Preshift Rota you do not use', scope: 'org', access: { org: ['settings.manage'] } },
+      { id: 'features', label: 'Features', hint: `Switch off the parts of ${BRAND.product} you do not use`, scope: 'org', access: { org: ['settings.manage'] } },
       // The trial, the subscription and the sites paid for. Paying is a settings decision.
       { id: 'billing', label: 'Billing', hint: 'Your trial, subscription and invoices', scope: 'org', access: { org: ['settings.manage'] } },
     ],
@@ -157,9 +158,9 @@ export const NAV: NavGroup[] = [
     id: 'help',
     heading: 'Help',
     items: [
-      { id: 'howto', label: 'How to', hint: 'Short guides to each part of Preshift Rota', scope: 'org', title: 'Help', access: 'everyone' },
+      { id: 'howto', label: 'How to', hint: `Short guides to each part of ${BRAND.product}`, scope: 'org', title: 'Help', access: 'everyone' },
       // Questions, bugs and ideas for the client's WS client partner. The API decides who answers.
-      { id: 'support', label: 'Support', hint: 'Ask your WS client partner a question', scope: 'org', title: 'Help', access: 'everyone' },
+      { id: 'support', label: 'Support', hint: `Ask your ${BRAND.firmShort} client partner a question`, scope: 'org', title: 'Help', access: 'everyone' },
     ],
   },
 ];

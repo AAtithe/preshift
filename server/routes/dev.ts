@@ -7,6 +7,7 @@ import { HttpError, orgOf, type AppContext } from '../context';
 import { guard } from '../guard';
 import { employerFor } from '../payrollEmployers';
 import { siteWeekQuery, isoDate } from '../schemas';
+import { BRAND } from '../../src/brand';
 
 // Deterministic jitter per shift so demos and tests are repeatable.
 function jitter(seed: string, min: number, max: number) {
@@ -42,7 +43,7 @@ export function devRoutes(app: FastifyInstance, ctx: AppContext) {
       ...write,
       schema: {
         tags: ['Demo'],
-        description: 'Puts a site\'s unlinked people on the simulated TeamPay as if they were there before Preshift Rota, some with differences.',
+        description: `Puts a site's unlinked people on the simulated TeamPay as if they were there before ${BRAND.product}, some with differences.`,
         body: { type: 'object', required: ['siteId'], properties: { siteId: { type: 'string' } } },
       },
     },
@@ -104,7 +105,7 @@ export function devRoutes(app: FastifyInstance, ctx: AppContext) {
         tags: ['Demo'],
         description:
           "Has the TeamPay simulator run payroll for the week, once for each company that has sent hours, each under its " +
-          'own employer, and send each signed webhook back to Preshift Rota.',
+          `own employer, and send each signed webhook back to ${BRAND.product}.`,
         body: { type: 'object', required: ['weekStart'], properties: { weekStart: isoDate } },
       },
     },

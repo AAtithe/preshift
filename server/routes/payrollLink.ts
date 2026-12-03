@@ -12,6 +12,7 @@ import { employerStatus } from '../payrollEmployers';
 import { idParam } from '../schemas';
 import { audit, type OrgData } from '../store';
 import { approverExists, NO_APPROVER, pendingFor, proposePayChange, proposes } from './pay';
+import { BRAND } from '../../src/brand';
 
 // Linking a person in Preshift Rota to the record their payroll already holds, for a team that was on
 // TeamPay before Preshift Rota. Linking decides where their hours are paid, so it needs payroll.send.
@@ -63,7 +64,7 @@ export function payrollLinkRoutes(app: FastifyInstance, ctx: AppContext) {
       schema: {
         tags: ['Payroll'],
         description:
-          "One company's TeamPay records beside its people in Preshift Rota: who is linked to which record, who is not, " +
+          `One company's TeamPay records beside its people in ${BRAND.product}: who is linked to which record, who is not, ` +
           'the records that could be each unlinked person, and any links waiting for a decision on differences.',
         querystring: { type: 'object', required: ['entityId'], properties: { entityId: { type: 'string' } } },
       },
@@ -118,7 +119,7 @@ export function payrollLinkRoutes(app: FastifyInstance, ctx: AppContext) {
         tags: ['Payroll'],
         description:
           'Links a person to the record TeamPay already holds for them, instead of setting them up again. Where the two ' +
-          'differ, keep says which is right: payroll takes TeamPay\'s values into Preshift Rota, preshift sends Preshift Rota\'s to TeamPay. ' +
+          `differ, keep says which is right: payroll takes TeamPay's values into ${BRAND.product}, preshift sends ${BRAND.product}'s to TeamPay. ` +
           'Sent again with the same payrollId, it settles the differences of an existing link.',
         params: idParam,
         body: {

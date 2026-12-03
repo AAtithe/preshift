@@ -5,6 +5,7 @@ import type { Scorecard } from './scorecard';
 import { overstaffing } from './scorecard';
 import { entriesAsShifts } from './timesheet';
 import { addDays, daysBetween, weekday, weekStart } from './time';
+import { BRAND } from '../brand';
 
 // The labour programme: twelve weeks, four phases, run by WS with the site's GM
 // and owner. Software alone does not change how a GM rosters; a programme with
@@ -206,7 +207,7 @@ export function programmeStatus(programme: Programme, scorecard: Scorecard, stat
   const milestones = MILESTONES.map((m) => {
     if (m.proof === 'signoff') {
       const s = programme.signoffs[m.id];
-      return { ...m, done: !!s, evidence: s ? `Signed off by ${s.by}${s.note ? `: ${s.note}` : ''}.` : 'Awaiting sign-off by the WS lead.', signoff: s };
+      return { ...m, done: !!s, evidence: s ? `Signed off by ${s.by}${s.note ? `: ${s.note}` : ''}.` : `Awaiting sign-off by the ${BRAND.firmShort} lead.`, signoff: s };
     }
     return { ...m, ...evidence[m.id] };
   });

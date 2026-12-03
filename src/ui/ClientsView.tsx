@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { roleOf } from '../engine/access';
 import { api, ApiError } from './api';
@@ -34,10 +35,10 @@ export interface ClientSummary {
 /** How the client pays Preshift Rota, in words. */
 function billingText(b: ClientSummary['billing']) {
   const on = (iso?: string) => (iso ? day(iso) : '');
-  if (b.mode === 'engagement') return 'Under the WS engagement';
-  if (b.mode === 'to-engagement') return `By card until ${on(b.from)}, then under the WS engagement`;
+  if (b.mode === 'engagement') return `Under the ${BRAND.firmShort} engagement`;
+  if (b.mode === 'to-engagement') return `By card until ${on(b.from)}, then under the ${BRAND.firmShort} engagement`;
   if (b.mode === 'to-card') return `Off the engagement: to subscribe by card by ${on(b.from)}`;
-  return { trial: 'Card: free trial', active: 'Card: paying through Stripe', past_due: 'Card: payment failed', lapsed: 'Card: lapsed, changes paused', managed: 'Under the WS engagement' }[b.standing];
+  return { trial: 'Card: free trial', active: 'Card: paying through Stripe', past_due: 'Card: payment failed', lapsed: 'Card: lapsed, changes paused', managed: `Under the ${BRAND.firmShort} engagement` }[b.standing];
 }
 
 const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
@@ -122,7 +123,7 @@ export function ClientsView() {
     void run(async () => {
       await api.post(`/v1/clients/${encodeURIComponent(c.orgId)}/card-billing`, { payBy });
       setToCard(null);
-      setNotice(`${c.name} now pays Preshift Rota by card. Its owner sees a Billing page asking them to subscribe by ${day(`${payBy}T12:00:00Z`)}. Send the engagement's final invoice as usual.`);
+      setNotice(`${c.name} now pays ${BRAND.product} by card. Its owner sees a Billing page asking them to subscribe by ${day(`${payBy}T12:00:00Z`)}. Send the engagement's final invoice as usual.`);
       await refresh();
     });
   }
@@ -147,7 +148,7 @@ export function ClientsView() {
   return (
     <div className="clients">
       <p className="muted small">
-        Every client you hold a Williams, Stanley & Co. role in. Each client is a separate organisation: what you see here is counts and
+        Every client you hold a {BRAND.firm} role in. Each client is a separate organisation: what you see here is counts and
         progress only, and nobody at a client can see this list or learn who else you work for.
       </p>
       <div className="kpis people-kpis">
@@ -200,9 +201,9 @@ export function ClientsView() {
                 <input required type="email" maxLength={254} value={form.ownerEmail} onChange={(e) => setForm({ ...form, ownerEmail: e.target.value })} />
               </label>
               <div className="span2 muted small">
-                What happens: the client is created with you as its WS client partner. The owner is emailed a link, valid seven days, to
-                choose their own password; nobody at WS ever sees or holds it. Once they accept, the owner runs set-up (companies, sites,
-                roles, trading week, team) and invites their own people, including the rest of the WS team. Needs email set up under Settings.
+                What happens: the client is created with you as its {BRAND.firmShort} client partner. The owner is emailed a link, valid seven days, to
+                choose their own password; nobody at {BRAND.firmShort} ever sees or holds it. Once they accept, the owner runs set-up (companies, sites,
+                roles, trading week, team) and invites their own people, including the rest of the {BRAND.firmShort} team. Needs email set up under Settings.
               </div>
               <div className="span2 row-actions">
                 <button type="submit" className="primary" disabled={busy}>Create client and invite owner</button>
@@ -223,7 +224,7 @@ export function ClientsView() {
       {clients === null ? (
         <p className="muted small">Loading clients.</p>
       ) : visible.length === 0 ? (
-        <p className="muted">{list.length === 0 ? 'You hold no Williams, Stanley & Co. role in a client yet.' : 'No client matches.'}</p>
+        <p className="muted">{list.length === 0 ? `You hold no ${BRAND.firm} role in a client yet.` : 'No client matches.'}</p>
       ) : (
         <div className="grid-wrap">
           <table className="table people clients-table">
@@ -286,7 +287,7 @@ export function ClientsView() {
                             <dd className={c.notInPayroll ? 'warn-text' : undefined}>{c.notInPayroll}</dd>
                             <dt>Email</dt>
                             <dd>{c.emailReady ? 'Set up' : 'Not set up'}</dd>
-                            <dt>Pays Preshift Rota</dt>
+                            <dt>Pays {BRAND.product}</dt>
                             <dd className={c.billing.standing === 'lapsed' || c.billing.standing === 'past_due' ? 'bad-text' : undefined}>{billingText(c.billing)}</dd>
                           </dl>
                           {c.attention.length > 0 && (
@@ -309,7 +310,7 @@ export function ClientsView() {
                           {toCard?.orgId === c.orgId && (
                             <form className="client-to-card form" onSubmit={(e) => { e.preventDefault(); moveToCard(c, toCard.payBy); }}>
                               <p className="span2 small">
-                                From now on {c.name} pays Preshift Rota by card through Stripe, not under the engagement. Its owner gets a Billing page and a
+                                From now on {c.name} pays {BRAND.product} by card through Stripe, not under the engagement. Its owner gets a Billing page and a
                                 banner asking them to subscribe, with no free trial. If they have not subscribed by the date below, changes pause
                                 until they do; everything stays readable. Tell the client before you do this, and send the engagement's final invoice as usual.
                               </p>

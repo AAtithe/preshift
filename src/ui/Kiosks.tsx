@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useCallback, useEffect, useState } from 'react';
 import type { Employee } from '../engine/types';
 import { api, ApiError } from './api';
@@ -43,7 +44,7 @@ export function Kiosks({ siteId, siteName, pinRequired, team }: { siteId: string
       // This device is now the kiosk, and its manager session has ended.
       window.location.assign(res.path);
     } catch (e) {
-      setMessage(e instanceof ApiError ? e.message : 'Could not reach Preshift Rota. Try again.');
+      setMessage(e instanceof ApiError ? e.message : `Could not reach ${BRAND.product}. Try again.`);
       setBusy(false);
     }
   }
@@ -55,7 +56,7 @@ export function Kiosks({ siteId, siteName, pinRequired, team }: { siteId: string
       await api.del(`/v1/kiosks/${k.id}`);
       await refresh();
     } catch (e) {
-      setMessage(e instanceof ApiError ? e.message : 'Could not reach Preshift Rota. Try again.');
+      setMessage(e instanceof ApiError ? e.message : `Could not reach ${BRAND.product}. Try again.`);
     } finally {
       setBusy(false);
     }
@@ -67,7 +68,7 @@ export function Kiosks({ siteId, siteName, pinRequired, team }: { siteId: string
     try {
       await fn();
     } catch (e) {
-      setMessage(e instanceof ApiError ? e.message : 'Could not reach Preshift Rota. Try again.');
+      setMessage(e instanceof ApiError ? e.message : `Could not reach ${BRAND.product}. Try again.`);
     } finally {
       setBusy(false);
     }

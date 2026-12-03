@@ -14,6 +14,7 @@ import { emailSetting, parseEmailSettings, resetEmail, sendMail } from '../mail'
 import { addEvent, fromWebhook, recordSent, verifyWebhook, webhookPath } from '../maillog';
 import { hashToken } from './users';
 import { getBilling, standingOf } from '../billing';
+import { BRAND } from '../../src/brand';
 
 export const MAX_FAILURES = 5;
 export const LOCK_SECONDS = 15 * 60;
@@ -443,7 +444,7 @@ export function settingsRoutes(app: FastifyInstance, ctx: AppContext) {
       if (url.protocol !== 'https:' && url.hostname !== 'localhost') throw new Error('not https');
       appUrl = url.origin;
     } catch {
-      throw new HttpError(400, 'invalid_app_url', 'Enter the address people open Preshift Rota at, starting https://.');
+      throw new HttpError(400, 'invalid_app_url', `Enter the address people open ${BRAND.product} at, starting https://.`);
     }
     // Blank keeps the saved secret, null removes it.
     const given = req.body?.webhookSecret;

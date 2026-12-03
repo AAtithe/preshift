@@ -9,6 +9,7 @@ import { isSandbox } from '../sandbox';
 import { audit, type OrgData } from '../store';
 import { FIRST_ORG, orgName } from './access';
 import { summarise } from './clients';
+import { BRAND } from '../../src/brand';
 
 // Customers, for Williams, Stanley & Co.: every organisation that signed itself up, its trial,
 // subscription and revenue, on one page. The funnel the business is run on: who signed up, who reached
@@ -103,12 +104,12 @@ async function rowFor(ctx: AppContext, org: OrgData, r: BillingRecord, stripe: b
   if (s.standing === 'trial' && !rotaPublished && r.createdAt.slice(0, 10) <= addDays(today, -7)) attention.push('A week in and no rota published.');
   if (r.quantity && sites > r.quantity && (s.standing === 'active' || s.standing === 'past_due')) attention.push(`${sites} sites set up, ${r.quantity} billed.`);
   const moving = r.engagement && !engaged(r, now);
-  if (moving) attention.push(`Moving to WS engagement billing on ${r.engagement!.from.slice(0, 10)}: Stripe stops then.`);
+  if (moving) attention.push(`Moving to ${BRAND.firmShort} engagement billing on ${r.engagement!.from.slice(0, 10)}: Stripe stops then.`);
   if (r.engagement && r.subscriptionId && r.status && ['active', 'trialing', 'past_due'].includes(r.status) && !r.cancelAtPeriodEnd) {
-    attention.push('On a WS engagement but the Stripe subscription is set to renew: end it in Stripe so they are not billed twice.');
+    attention.push(`On a ${BRAND.firmShort} engagement but the Stripe subscription is set to renew: end it in Stripe so they are not billed twice.`);
   }
   else if (r.cancelAtPeriodEnd && !r.engagement) attention.push(`Cancelled: ends ${r.currentPeriodEnd?.slice(0, 10) ?? 'at the period end'}.`);
-  if (r.fromEngagement && s.standing === 'trial') attention.push(`Off a WS engagement: to subscribe by ${r.trialEndsAt.slice(0, 10)}.`);
+  if (r.fromEngagement && s.standing === 'trial') attention.push(`Off a ${BRAND.firmShort} engagement: to subscribe by ${r.trialEndsAt.slice(0, 10)}.`);
   return {
     orgId: org.orgId,
     name: orgName(org),
@@ -167,10 +168,10 @@ export function customerRoutes(app: FastifyInstance, ctx: AppContext, options: {
     const org = orgOf(req);
     const g = guard(ctx, req, org);
     // A system key never reaches here (no email); a person without a record has no role to hold.
-    if (g.actor.kind !== 'user') throw new HttpError(403, 'forbidden', 'Customers are listed for WS customer operations only.');
+    if (g.actor.kind !== 'user') throw new HttpError(403, 'forbidden', `Customers are listed for ${BRAND.firmShort} customer operations only.`);
     g.allow('customers.view');
     if (also) g.allow(also);
-    if (org.orgId !== FIRST_ORG) throw new HttpError(403, 'forbidden', 'Customers are listed only in the organisation that runs Preshift Rota. Switch to it first.');
+    if (org.orgId !== FIRST_ORG) throw new HttpError(403, 'forbidden', `Customers are listed only in the organisation that runs ${BRAND.product}. Switch to it first.`);
     return g.actor.user.name;
   }
 
@@ -222,8 +223,8 @@ export function customerRoutes(app: FastifyInstance, ctx: AppContext, options: {
       const { orgId } = req.params;
       if (isSandbox(orgId) || orgId === FIRST_ORG || !(await ctx.store.has(orgId))) throw notFound(`Customer ${orgId}`);
       const record = await getBilling(ctx.store, orgId);
-      if (!record) throw new HttpError(409, 'managed', 'This organisation is already billed under a WS engagement.');
-      if (record.engagement) throw new HttpError(409, 'moving', `Already moving to WS engagement billing on ${record.engagement.from.slice(0, 10)}.`);
+      if (!record) throw new HttpError(409, 'managed', `This organisation is already billed under a ${BRAND.firmShort} engagement.`);
+      if (record.engagement) throw new HttpError(409, 'moving', `Already moving to ${BRAND.firmShort} engagement billing on ${record.engagement.from.slice(0, 10)}.`);
 
       const now = ctx.now();
       let next: BillingRecord = record;

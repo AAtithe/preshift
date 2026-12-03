@@ -18,6 +18,7 @@ import { PayrollError } from '../integrations/payroll/provider';
 import { employerFor, employerStatus } from '../payrollEmployers';
 import { idParam, isoDate } from '../schemas';
 import { audit, type OrgData, type PayrollSubmission } from '../store';
+import { BRAND } from '../../src/brand';
 
 function approvedIn(org: OrgData, from: string, to: string) {
   return org.timeEntries.filter((t) => t.status === 'approved' && t.date >= from && t.date <= to);
@@ -347,7 +348,7 @@ export function payrollRoutes(app: FastifyInstance, ctx: AppContext) {
         throw new HttpError(
           409,
           'payroll_review',
-          `Pay for ${undecided.map((e) => e.name).join(', ')} differs between Preshift Rota and TeamPay. Decide which is right in Payroll, then send.`,
+          `Pay for ${undecided.map((e) => e.name).join(', ')} differs between ${BRAND.product} and TeamPay. Decide which is right in Payroll, then send.`,
           undecided.map((e) => e.id),
         );
       }

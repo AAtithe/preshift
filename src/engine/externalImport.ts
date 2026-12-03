@@ -23,6 +23,7 @@ import { parseUkDate } from './setup';
 import type { Availability, Employee, HolidayRecord, Role, RotaState, Shift, Site } from './types';
 import { normaliseBadge } from './clocking';
 import { ageOn } from './time';
+import { BRAND } from '../brand';
 
 /** Fields of a person's record a team file may also give, beyond the essentials. */
 export type TeamExtras = Partial<Pick<Employee, 'optedOutOf48' | 'maxWeeklyHours' | 'pensionEnrolled' | 'payFrequency' | 'availability' | 'coverSiteIds'>>;
@@ -509,7 +510,7 @@ export function importShifts(
         result.roleFromPerson++;
       }
     }
-    if (!roleId) return void result.errors.push(`${where}: ${employee.name} has no role on Preshift Rota yet.`);
+    if (!roleId) return void result.errors.push(`${where}: ${employee.name} has no role on ${BRAND.product} yet.`);
 
     const key = `${employeeId}|${date}|${startMinute}`;
     if (onRota.has(key)) return void result.duplicates++;
@@ -656,7 +657,7 @@ export function importHoliday(
         if (Math.abs(implied - values.remaining) > 0.5) note = `Accrued less taken comes to ${round(implied)}h, not the ${round(values.remaining)}h balance in the file. The accrued and taken figures are used.`;
       }
     } else {
-      if (values.accrued !== undefined) note = 'Fixed hours: Preshift Rota works out what is accrued from the dates, so the accrued figure is not used.';
+      if (values.accrued !== undefined) note = `Fixed hours: ${BRAND.product} works out what is accrued from the dates, so the accrued figure is not used.`;
       if (values.taken !== undefined) holiday.openingTakenHours = round(values.taken);
       else if (values.remaining !== undefined) {
         // A fixed hours balance is the year's entitlement left, as HR systems and payslips show it.

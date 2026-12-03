@@ -1,3 +1,4 @@
+import { BRAND } from '../src/brand';
 // Password reset email through Resend's HTTP API. The key, the from address and the app's address
 // are saved by an admin under Settings, per organisation, so nothing is configured outside the app.
 
@@ -60,7 +61,7 @@ const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)}
 
 export function resetEmail(to: string, link: string, minutes: number): Mail {
   const text = [
-    'Someone asked to reset the password for your Preshift Rota account. If it was you, use this link to choose a new one:',
+    `Someone asked to reset the password for your ${BRAND.product} account. If it was you, use this link to choose a new one:`,
     '',
     link,
     '',
@@ -68,16 +69,16 @@ export function resetEmail(to: string, link: string, minutes: number): Mail {
     '',
     'If you did not ask for this, ignore this email. Your password has not changed.',
     '',
-    'Preshift Rota, by Preshift and Williams, Stanley & Co.',
+    `${BRAND.mailSignoff}`,
   ].join('\n');
   const html = `<!doctype html><html><body style="font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#1c1b19;line-height:1.5;max-width:520px;margin:0 auto;padding:24px">
-<p>Someone asked to reset the password for your Preshift Rota account. If it was you, choose a new one here:</p>
+<p>Someone asked to reset the password for your ${BRAND.product} account. If it was you, choose a new one here:</p>
 <p><a href="${escape(link)}" style="display:inline-block;background:#1f4d3a;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Choose a new password</a></p>
 <p style="color:#6d6a63;font-size:14px">The link works once and expires in ${minutes} minutes. Using it signs out every device signed in to your account.</p>
 <p style="color:#6d6a63;font-size:14px">If you did not ask for this, ignore this email. Your password has not changed.</p>
-<p style="color:#6d6a63;font-size:12px">Preshift Rota, by Preshift and Williams, Stanley &amp; Co.</p>
+<p style="color:#6d6a63;font-size:12px">${BRAND.mailSignoff.replace(/&/g, '&amp;')}</p>
 </body></html>`;
-  return { to, subject: 'Reset your Preshift Rota password', text, html };
+  return { to, subject: `Reset your ${BRAND.product} password`, text, html };
 }
 
 /** A link into the app: on the address saved under Settings, else relative, for the person handing it over. */
@@ -89,7 +90,7 @@ function letter(paragraphs: string[], button: { label: string; link: string } | 
 ${paragraphs.map((t) => p(t)).join('\n')}
 ${button ? `<p><a href="${escape(button.link)}" style="display:inline-block;background:#1f4d3a;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">${escape(button.label)}</a></p>` : ''}
 ${notes.map((t) => p(t, true)).join('\n')}
-<p style="color:#6d6a63;font-size:12px">Preshift Rota, by Preshift and Williams, Stanley &amp; Co.</p>
+<p style="color:#6d6a63;font-size:12px">${BRAND.mailSignoff.replace(/&/g, '&amp;')}</p>
 </body></html>`;
 }
 
@@ -98,18 +99,18 @@ ${notes.map((t) => p(t, true)).join('\n')}
  * Someone who already signs in to Preshift Rota elsewhere accepts with the password they have.
  */
 export function inviteEmail(to: string, name: string, invitedBy: string, role: string, link: string, days: number, existing = false): Mail {
-  const opening = `${invitedBy} has invited you to their organisation on Preshift Rota as ${role}.`;
+  const opening = `${invitedBy} has invited you to their organisation on ${BRAND.product} as ${role}.`;
   const setUp = existing
-    ? 'You already sign in to Preshift Rota with this email. Use this link and sign in with your usual password to accept; nothing about your other access changes.'
+    ? `You already sign in to ${BRAND.product} with this email. Use this link and sign in with your usual password to accept; nothing about your other access changes.`
     : 'Use this link to choose your password and sign in. Choose one only you know: nobody else, not even whoever invited you, will see it.';
   const notes = [
     `The link works once and expires in ${days} days.`,
     'If you were not expecting this, ignore it: nothing happens unless the link is used.',
   ];
-  const text = [`Hello ${name},`, '', opening, setUp, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const text = [`Hello ${name},`, '', opening, setUp, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   return {
     to,
-    subject: `${oneLine(invitedBy)} invited you to Preshift Rota`,
+    subject: `${oneLine(invitedBy)} invited you to ${BRAND.product}`,
     text,
     html: letter([`Hello ${name},`, opening, setUp], { label: existing ? 'Accept the invitation' : 'Choose your password', link }, notes),
   };
@@ -121,17 +122,17 @@ export function inviteEmail(to: string, name: string, invitedBy: string, role: s
  */
 export function staffInviteEmail(to: string, name: string, invitedBy: string, site: string, link: string, days: number, reset = false): Mail {
   const opening = reset
-    ? `${invitedBy} has sent you a new link for the Preshift Rota staff app at ${site}. Your old password stops working once you use it.`
-    : `${invitedBy} has invited you to the Preshift Rota staff app at ${site}. It is where you clock in and out on your phone, and see your shifts and hours.`;
+    ? `${invitedBy} has sent you a new link for the ${BRAND.product} staff app at ${site}. Your old password stops working once you use it.`
+    : `${invitedBy} has invited you to the ${BRAND.product} staff app at ${site}. It is where you clock in and out on your phone, and see your shifts and hours.`;
   const setUp = 'Open this link on your phone and choose a password only you know: nobody else, not even your manager, will see it.';
   const notes = [
     `The link works once and expires in ${days} days.`,
     `If you were not expecting this, ignore it: nothing happens unless the link is used.`,
   ];
-  const text = [`Hello ${name},`, '', opening, setUp, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const text = [`Hello ${name},`, '', opening, setUp, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   return {
     to,
-    subject: reset ? 'Your new Preshift Rota staff app link' : `${oneLine(invitedBy)} invited you to the Preshift Rota staff app`,
+    subject: reset ? `Your new ${BRAND.product} staff app link` : `${oneLine(invitedBy)} invited you to the ${BRAND.product} staff app`,
     text,
     html: letter([`Hello ${name},`, opening, setUp], { label: reset ? 'Choose a new password' : 'Set up the staff app', link }, notes),
   };
@@ -139,14 +140,14 @@ export function staffInviteEmail(to: string, name: string, invitedBy: string, si
 
 /** A reset made by someone who manages access, rather than asked for by the person. */
 export function accessResetEmail(to: string, resetBy: string, link: string, hours: number): Mail {
-  const opening = `${resetBy} has reset your Preshift Rota password. Your old password no longer works and every device signed in to your account has been signed out.`;
+  const opening = `${resetBy} has reset your ${BRAND.product} password. Your old password no longer works and every device signed in to your account has been signed out.`;
   const setUp = 'Use this link to choose a new password:';
   const notes = [
     `The link works once and expires in ${hours} hours.`,
     `If you did not expect this, tell ${resetBy} or whoever manages access at your organisation.`,
   ];
-  const text = [opening, '', setUp, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
-  return { to, subject: 'Your Preshift Rota password has been reset', text, html: letter([opening, setUp], { label: 'Choose a new password', link }, notes) };
+  const text = [opening, '', setUp, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
+  return { to, subject: `Your ${BRAND.product} password has been reset`, text, html: letter([opening, setUp], { label: 'Choose a new password', link }, notes) };
 }
 
 /**
@@ -158,7 +159,7 @@ export function staffNoticeEmail(to: string, name: string, notices: { title: str
   const lines = notices.flatMap((n) => [n.title, n.body]);
   const subject = notices.length === 1 ? oneLine(notices[0].title) : `${notices.length} updates from your rota`;
   const notes = ['Open the staff app to see your shifts, swap a shift, or ask for time off.'];
-  const text = [`Hello ${name},`, '', ...notices.flatMap((n) => [n.title, n.body, '']), link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const text = [`Hello ${name},`, '', ...notices.flatMap((n) => [n.title, n.body, '']), link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   return { to, subject, text, html: letter([`Hello ${name},`, ...lines], { label: 'Open the staff app', link }, notes) };
 }
 
@@ -172,7 +173,7 @@ export function managerDigestEmail(to: string, name: string, count: number, sect
   const text = [
     `Good morning ${name},`, '', opening, '',
     ...sections.flatMap((s) => [s.heading, ...s.lines.map((l) => `- ${l}`), '']),
-    link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.',
+    link, '', ...notes, '', `${BRAND.mailSignoff}`,
   ].join('\n');
   const body = sections.flatMap((s) => [s.heading, ...s.lines]);
   return {
@@ -185,14 +186,14 @@ export function managerDigestEmail(to: string, name: string, count: number, sect
 
 /** The link that confirms a self sign-up: the person proves the inbox is theirs before any account exists. */
 export function signupEmail(to: string, name: string, business: string, link: string, hours: number): Mail {
-  const opening = `Thank you for starting a Preshift Rota trial for ${business}.`;
+  const opening = `Thank you for starting a ${BRAND.product} trial for ${business}.`;
   const setUp = 'Use this link to confirm this is your email, choose your password and open your new organisation. Choose one only you know.';
   const notes = [
     `The link works once and expires in ${hours} hours.`,
     'If you did not ask for this, ignore it: nothing is set up unless the link is used.',
   ];
-  const text = [`Hello ${name},`, '', opening, setUp, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
-  return { to, subject: 'Confirm your email to start Preshift Rota', text, html: letter([`Hello ${name},`, opening, setUp], { label: 'Confirm and choose a password', link }, notes) };
+  const text = [`Hello ${name},`, '', opening, setUp, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
+  return { to, subject: `Confirm your email to start ${BRAND.product}`, text, html: letter([`Hello ${name},`, opening, setUp], { label: 'Confirm and choose a password', link }, notes) };
 }
 
 /**
@@ -200,11 +201,11 @@ export function signupEmail(to: string, name: string, business: string, link: st
  * the page, so the sign-up form cannot be used to find out who has one.
  */
 export function signupExistingEmail(to: string, link: string): Mail {
-  const opening = 'Someone asked to start a Preshift Rota trial with this email, which already signs in to Preshift Rota.';
+  const opening = `Someone asked to start a ${BRAND.product} trial with this email, which already signs in to ${BRAND.product}.`;
   const setUp = 'If it was you, sign in with your usual password. Forgotten it? Use "Forgot your password?" on the sign-in page.';
   const notes = ['If it was not you, ignore this email. Nothing has changed.'];
-  const text = [opening, setUp, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
-  return { to, subject: 'You already have a Preshift Rota account', text, html: letter([opening, setUp], { label: 'Sign in to Preshift Rota', link }, notes) };
+  const text = [opening, setUp, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
+  return { to, subject: `You already have a ${BRAND.product} account`, text, html: letter([opening, setUp], { label: `Sign in to ${BRAND.product}`, link }, notes) };
 }
 
 /**
@@ -220,16 +221,16 @@ export function goLiveNudgeEmail(
   link: string,
 ): Mail {
   const first = name.split(' ')[0] || name;
-  const opening = `${business} is on day ${plan.day} of setting up Preshift Rota, with ${plan.done} of ${plan.of} steps done. One step is now behind the plan: ${step.label.charAt(0).toLowerCase()}${step.label.slice(1)}, due by ${step.dueOn}.`;
+  const opening = `${business} is on day ${plan.day} of setting up ${BRAND.product}, with ${plan.done} of ${plan.of} steps done. One step is now behind the plan: ${step.label.charAt(0).toLowerCase()}${step.label.slice(1)}, due by ${step.dueOn}.`;
   const lines = [`Why it matters: ${step.why}`, `How: ${step.how}`];
   const notes = [
     ...(plan.billing === 'trial' && plan.trialEndsOn ? [`Your free trial runs to ${plan.trialEndsOn}.`] : []),
-    'Getting started in Preshift Rota has the whole plan, and Ask Shifty answers what to do next. We send this only when a step falls behind, and never more than once for the same step.',
+    `Getting started in ${BRAND.product} has the whole plan, and Ask Shifty answers what to do next. We send this only when a step falls behind, and never more than once for the same step.`,
   ];
-  const text = [`Hello ${first},`, '', opening, '', ...lines, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const text = [`Hello ${first},`, '', opening, '', ...lines, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   return {
     to,
-    subject: oneLine(`Preshift Rota set-up: ${step.label.charAt(0).toLowerCase()}${step.label.slice(1)}`),
+    subject: oneLine(`${BRAND.product} set-up: ${step.label.charAt(0).toLowerCase()}${step.label.slice(1)}`),
     text,
     html: letter([`Hello ${first},`, opening, ...lines], { label: 'Open Getting started', link }, notes),
   };
@@ -241,8 +242,8 @@ export function goLiveNudgeEmail(
  */
 export function noticeEmail(to: string, subject: string, body: string, link: string | null): Mail {
   const paragraphs = body.split('\n').filter((l) => l.trim());
-  const notes = ['Choose how messages from work reach you, or turn email off, in the Preshift Rota staff app.'];
-  const text = [...paragraphs, '', ...(link ? [link, ''] : []), ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const notes = [`Choose how messages from work reach you, or turn email off, in the ${BRAND.product} staff app.`];
+  const text = [...paragraphs, '', ...(link ? [link, ''] : []), ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   const html = letter(paragraphs, link ? { label: 'Open the staff app', link } : null, notes);
   return { to, subject: oneLine(subject), text, html };
 }
@@ -266,7 +267,7 @@ export function payApprovalEmail(
     escalated ? 'You are copied in as the owner because this has gone past the rule for pay approvals.' : '',
   ].filter(Boolean);
   const notes = ['Pay stays as it is until a change is approved. Nobody approves their own proposal or their own pay.'];
-  const text = [`Hello ${name},`, '', opening, ...points, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const text = [`Hello ${name},`, '', opening, ...points, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   return {
     to,
     subject: escalated ? `Overdue: ${changes(digest.waiting)} waiting for approval` : `${changes(digest.waiting)} waiting for approval`,
@@ -283,7 +284,7 @@ export function payApprovalEmail(
 export function cutCallEmail(to: string, name: string, site: string, opening: string, lines: string[], link: string): Mail {
   const next = 'Open the cut call to see each early finish with what it saves on the week, and apply them in one go. Each person is told at once.';
   const notes = ['Savings are worked on each person\'s whole week, after guaranteed hours. Turn these emails off on the Staff requests screen.'];
-  const text = [`Hello ${name},`, '', opening, '', ...lines.map((l) => `- ${l}`), '', next, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const text = [`Hello ${name},`, '', opening, '', ...lines.map((l) => `- ${l}`), '', next, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   return { to, subject: `Cut call: ${oneLine(site)}`, text, html: letter([`Hello ${name},`, opening, ...lines, next], { label: 'Open the cut call', link }, notes) };
 }
 
@@ -291,7 +292,7 @@ export function cutCallEmail(to: string, name: string, site: string, opening: st
 export function callInEmail(to: string, name: string, site: string, opening: string, link: string): Mail {
   const next = 'Open the cut call to see the short hours by role, then put out an open shift: everyone trained, free and legal to work it is told at once.';
   const notes = ['Turn these emails off on the Staff requests screen.'];
-  const text = [`Hello ${name},`, '', opening, next, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const text = [`Hello ${name},`, '', opening, next, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   return { to, subject: `Trading ahead: ${oneLine(site)}`, text, html: letter([`Hello ${name},`, opening, next], { label: 'Open the cut call', link }, notes) };
 }
 
@@ -299,6 +300,6 @@ export function lateAlertEmail(to: string, name: string, person: string, line: s
   const opening = `${person} has not clocked in for ${line}. The shift started ${minutesLate} minutes ago.`;
   const next = 'They have been sent a reminder. If they are not coming, put the rest of the shift out as an open shift from Staff requests: everyone trained, free and legal to work it is told at once.';
   const notes = ['Turn these emails off on the Staff requests screen.'];
-  const text = [`Hello ${name},`, '', opening, next, '', link, '', ...notes, '', 'Preshift Rota, by Preshift and Williams, Stanley & Co.'].join('\n');
+  const text = [`Hello ${name},`, '', opening, next, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
   return { to, subject: `Not clocked in: ${oneLine(person)}`, text, html: letter([`Hello ${name},`, opening, next], { label: 'Find cover', link }, notes) };
 }

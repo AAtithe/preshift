@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useCallback, useEffect, useState } from 'react';
 import type { Employee } from '../engine/types';
 import { emailState, type MailState } from './access/model';
@@ -53,7 +54,7 @@ export function StaffLogins({ team, siteFenced }: { team: Employee[]; siteFenced
       await fn();
       await refresh();
     } catch (e) {
-      setMessage(e instanceof ApiError ? e.message : 'Could not reach Preshift Rota. Try again.');
+      setMessage(e instanceof ApiError ? e.message : `Could not reach ${BRAND.product}. Try again.`);
     } finally {
       setBusy(false);
     }
@@ -106,9 +107,9 @@ export function StaffLogins({ team, siteFenced }: { team: Employee[]; siteFenced
 
   const share = async () => {
     if (!link) return;
-    const text = `Your Preshift Rota login for clocking in on your phone. Open this link on your phone to set it up: ${link.url}`;
+    const text = `Your ${BRAND.product} login for clocking in on your phone. Open this link on your phone to set it up: ${link.url}`;
     try {
-      if (navigator.share) await navigator.share({ title: 'Preshift Rota login', text });
+      if (navigator.share) await navigator.share({ title: `${BRAND.product} login`, text });
       else {
         await navigator.clipboard.writeText(link.url);
         setMessage('Link copied. Send it to them privately, by text or WhatsApp.');

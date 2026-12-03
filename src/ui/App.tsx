@@ -185,7 +185,7 @@ export function App() {
       <Splash>
         {error && (
           <>
-            <p className="splash-error" role="alert">{error === BUSY ? error : `Cannot reach Preshift Rota: ${error}`}</p>
+            <p className="splash-error" role="alert">{error === BUSY ? error : `Cannot reach ${BRAND.product}: ${error}`}</p>
             <button className="primary" onClick={() => void actions.reload()}>Try again</button>
           </>
         )}
@@ -219,7 +219,7 @@ export function App() {
           <h2>Welcome{me?.user?.name ? `, ${me.user.name.split(' ')[0]}` : ''}. Two steps and you are ready to build your first rota.</h2>
           <ol className="small">
             <li>
-              <strong>Set up your authenticator app.</strong> As owner you can change pay, payroll and who has access, so {BRAND.product}
+              <strong>Set up your authenticator app.</strong> As owner you can change pay, payroll and who has access, so {BRAND.product}{' '}
               asks for a code from your phone before switching those on. It takes two minutes: scan a QR code, type the code it shows,
               and keep the recovery codes somewhere safe.
             </li>
@@ -752,7 +752,7 @@ function Workspace({ state, me, error, setError, actions, continueSetup }: { sta
                     <input type="hidden" name="fresh" value="1" />
                     <button type="submit" className="link">Start again</button>
                   </form>
-                  <a className="button primary" href="mailto:hello@preshift.co.uk?subject=Preshift%20Rota%20demo">Book a demo</a>
+                  <a className="button primary" href={`mailto:${BRAND.helloEmail}?subject=${encodeURIComponent(`${BRAND.product} demo`)}`}>Book a demo</a>
                 </span>
               </div>
             )}
@@ -1104,7 +1104,7 @@ function Workspace({ state, me, error, setError, actions, continueSetup }: { sta
             </main>
 
             <footer className="foot">
-              <span>UK rates 2026/27. Running on the Preshift Rota API.</span>
+              <span>UK rates 2026/27. Running on the {BRAND.product} API.</span>
             </footer>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { ACCESS_PREFIX, oauthPrincipal, ORG_HEADER } from './oauth';
 import { DEMO_OWNER_ID, seedUsers } from './seedUsers';
 import { cookieFrom, readSession, type SessionClaims } from './session';
 import { orgsOfAccount, type ApiKeyStore, type UserRecord, type UserStore } from './store';
+import { BRAND } from '../src/brand';
 
 export type Scope =
   | 'rota:read'
@@ -209,7 +210,7 @@ export function authenticate(keys: ApiKey[], users: UserStore & ApiKeyStore, opt
       // A connection a person approved through Sign in with Preshift Rota (server/oauth.ts).
       const asked = req.headers[ORG_HEADER];
       const found = await oauthPrincipal(token, users, typeof asked === 'string' && asked ? asked : undefined);
-      if (!found) return reply.code(401).send({ error: 'unauthorised', message: 'That connection has expired or been disconnected. Connect to Preshift Rota again.' });
+      if (!found) return reply.code(401).send({ error: 'unauthorised', message: `That connection has expired or been disconnected. Connect to ${BRAND.product} again.` });
       if ('refused' in found) return reply.code(403).send({ error: 'forbidden', message: found.refused });
       // A connection across several organisations says which one each call is for; the connector itself lists them.
       if (found.orgUnchosen && req.url.split('?')[0] !== '/mcp') {

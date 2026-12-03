@@ -19,6 +19,7 @@ import { HttpError, orgOf, type AppContext } from '../context';
 import { guard } from '../guard';
 import { audit, type OrgData } from '../store';
 import { orgName, secure } from './access';
+import { BRAND } from '../../src/brand';
 
 // The Billing page and what it asks of Stripe. Paying is a settings decision: a person with
 // settings.manage and their authenticator, never an API key. See server/billing.ts for the rules.
@@ -31,7 +32,7 @@ const inForce = (r: BillingRecord) => !!r.subscriptionId && !!r.status && !['can
 
 /** A group plan is agreed with us, never bought by card. */
 const groupPlan = (sites: number) =>
-  new HttpError(409, 'group_plan', `You have ${sites} sites. Groups of more than ${PRICING.selfServeMaxSites} sites are on a group plan agreed with us. Contact hello@preshift.co.uk and we will set it up.`);
+  new HttpError(409, 'group_plan', `You have ${sites} sites. Groups of more than ${PRICING.selfServeMaxSites} sites are on a group plan agreed with us. Contact ${BRAND.helloEmail} and we will set it up.`);
 
 /** Stripe's refusal, said plainly; the detail goes to the log. */
 function stripeFailed(err: unknown): never {
@@ -60,12 +61,12 @@ export function billingRoutes(app: FastifyInstance, ctx: AppContext, options: { 
 
   async function record(req: FastifyRequest) {
     const r = await getBilling(store, req.principal.orgId);
-    if (!r || engaged(r, ctx.now())) throw new HttpError(409, 'managed', 'This organisation is billed under its engagement with Williams, Stanley & Co., not by card here.');
+    if (!r || engaged(r, ctx.now())) throw new HttpError(409, 'managed', `This organisation is billed under its engagement with ${BRAND.firm}, not by card here.`);
     return r;
   }
 
   function needStripe(): StripeConfig {
-    if (!stripe) throw new HttpError(503, 'billing_not_set_up', 'Card payments are not set up on this system yet. Contact hello@preshift.co.uk and we will invoice you.');
+    if (!stripe) throw new HttpError(503, 'billing_not_set_up', `Card payments are not set up on this system yet. Contact ${BRAND.helloEmail} and we will invoice you.`);
     return stripe;
   }
 
@@ -106,7 +107,7 @@ export function billingRoutes(app: FastifyInstance, ctx: AppContext, options: { 
     const org = orgOf(req);
     const r = await record(req);
     const config = needStripe();
-    if (r.engagement) throw new HttpError(409, 'managed', 'This organisation is moving to billing under its engagement with Williams, Stanley & Co., so there is no card subscription to start.');
+    if (r.engagement) throw new HttpError(409, 'managed', `This organisation is moving to billing under its engagement with ${BRAND.firm}, so there is no card subscription to start.`);
     if (inForce(r)) throw new HttpError(409, 'subscribed', 'There is already a subscription. Change the card or plan from Manage billing.');
     const interval: Interval = req.body?.interval ?? 'month';
     const priceId = interval === 'year' ? config.annualPriceId : config.priceId;
@@ -158,7 +159,7 @@ export function billingRoutes(app: FastifyInstance, ctx: AppContext, options: { 
     const r = (await getBilling(store, req.principal.orgId)) ?? (await record(req));
     const config = needStripe();
     if (r.engagement && !engaged(r, ctx.now())) {
-      throw new HttpError(409, 'moving', 'Your card subscription is ending as you move to billing under your WS engagement. Manage billing opens again once that has happened.');
+      throw new HttpError(409, 'moving', `Your card subscription is ending as you move to billing under your ${BRAND.firmShort} engagement. Manage billing opens again once that has happened.`);
     }
     if (!r.customerId) throw new HttpError(409, 'no_customer', 'There is nothing to manage yet. Subscribe first.');
     try {

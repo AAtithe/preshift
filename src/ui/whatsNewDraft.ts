@@ -1,12 +1,13 @@
 // Drafting next week's What's new from what merged: the release the app walks through, and the
 // README card it goes out with. Pure text in, text out, so the weekly job (scripts/whats-new.ts)
 // and the tests share it. A person still reads and merges what it writes.
+import { BRAND } from '../brand';
 import { addDays, weekStart } from '../engine/time';
 import { NAV_ITEMS } from './nav';
 import { releaseLabel, type Release, type RotaLens, type WalkStep } from './walkthrough';
 
 export const LENSES: RotaLens[] = ['timeline', 'people', 'gantt', 'cover', 'rest', 'stations', 'cost', 'changes', 'fairness'];
-export const AUDIENCES = ['GMs', 'Staff', 'Finance', 'Admin', 'Owners', 'Operators', 'WS', 'Everyone'] as const;
+export const AUDIENCES = ['GMs', 'Staff', 'Finance', 'Admin', 'Owners', 'Operators', BRAND.firmShort, 'Everyone'] as const;
 
 /** A change that went into main this week, as the job reads it from GitHub. */
 export interface MergedChange {
@@ -82,7 +83,7 @@ const SECTIONS = NAV_ITEMS.map((t) => `${t.id}: ${t.label}`).join('\n');
 /** The instructions the weekly job sends with the week's changes. */
 export function draftPrompt(week: string, changes: MergedChange[], house: string): string {
   return [
-    `Write the What's new for the ${releaseLabel(week).replace('Week', 'week')} in Preshift Rota, a rota and labour app for UK hospitality run by Williams, Stanley & Co.`,
+    `Write the What's new for the ${releaseLabel(week).replace('Week', 'week')} in ${BRAND.product}, a rota and labour app for UK hospitality run by ${BRAND.firm.replace(/\.$/, '')}.`,
     'The readers are general managers, finance teams, operators and staff at bars, restaurants and cafes. They are busy and act on numbers.',
     '',
     'House rules for the card, from docs/WHATS_NEW.md:',

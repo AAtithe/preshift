@@ -31,6 +31,7 @@ import {
 import { COURSES } from './hr';
 import { addDays } from './time';
 import type { Absence, AbsenceType, ContractType, Employee, HrProfile, HrRecord, RightToWork, RotaState } from './types';
+import { BRAND } from '../brand';
 
 const PERSON = {
   name: ['full name', 'employee name', 'staff name', 'team member', 'name', 'employee', 'staff member'],
@@ -391,7 +392,7 @@ export function importDocuments(input: string | string[][], state: Pick<RotaStat
     if (cell('manager')) {
       const id = managers(cell('manager'));
       if (id && id !== e.id) (p.managerId = id), fields.push('managerId');
-      else notes.push(`Line manager "${cell('manager')}" is not on Preshift Rota; set them on the file once they are.`);
+      else notes.push(`Line manager "${cell('manager')}" is not on ${BRAND.product}; set them on the file once they are.`);
     }
     if (p.contractSignedOn && p.contractIssuedOn && p.contractSignedOn < p.contractIssuedOn) notes.push('The statement is signed before it was issued: check the dates.');
     if (p.probationPassedOn && p.probationEnd && p.probationPassedOn > addDays(p.probationEnd, 60)) notes.push('Probation was passed long after it ended: check the dates.');
@@ -611,7 +612,7 @@ export function importHours(
       siteId = s;
     }
     const roleId = (cell('role') && role(cell('role'))) || e.roleIds[0];
-    if (!roleId) return void base.errors.push(`${where}: ${e.name} has no role on Preshift Rota yet.`);
+    if (!roleId) return void base.errors.push(`${where}: ${e.name} has no role on ${BRAND.product} yet.`);
     const brk = breakOfCell(cell('breakMinutes'), c.breakMinutes !== undefined && /hour|hrs/.test(normal(base.headers[c.breakMinutes])));
     if (brk === null) return void base.errors.push(`${where}: break "${cell('breakMinutes')}" not recognised.`);
     // Hours as a number (7.5, or 7,5 from European exports) or as hours and minutes (7:30).
@@ -818,7 +819,7 @@ export function importManagers(
     if (seen.has(email)) return void out.errors.push(`${where}: the same email twice; the first is used.`);
     if (/owner|director of the company|proprietor/.test(normal(cell('role')))) return void out.errors.push(`${where}: an owner is never made from a file. Invite them by hand in Access.`);
     const role = managerRoleOf(cell('role'));
-    if (!role) return void out.errors.push(`${where}: role "${cell('role')}" does not match a Preshift Rota role. Use general manager, assistant manager, area manager, head chef, supervisor, or a director or manager role.`);
+    if (!role) return void out.errors.push(`${where}: role "${cell('role')}" does not match a ${BRAND.product} role. Use general manager, assistant manager, area manager, head chef, supervisor, or a director or manager role.`);
     let siteIds: string[] | null = null;
     if (role.sites) {
       const names = cell('sites').split(/[,;/|]/).map((x) => x.trim()).filter(Boolean);

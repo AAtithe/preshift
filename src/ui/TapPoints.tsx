@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useCallback, useEffect, useState } from 'react';
 import { api, ApiError } from './api';
 
@@ -42,7 +43,7 @@ export function TapPoints({ siteId, siteName }: { siteId: string; siteName: stri
     try {
       await fn();
     } catch (e) {
-      setMessage(e instanceof ApiError ? e.message : 'Could not reach Preshift Rota. Try again.');
+      setMessage(e instanceof ApiError ? e.message : `Could not reach ${BRAND.product}. Try again.`);
     } finally {
       setBusy(false);
     }
