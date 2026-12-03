@@ -580,6 +580,28 @@ Starting the demo replaces any Preshift Rota session in that browser, which the 
 
 Locally: `npm run dev:demo`, then open http://localhost:5173/demo. The dev account still works.
 
+## White label: Edify Rota
+
+The same product ships under a second brand, Edify Rota, for Edify Systems (edifysystems.io),
+run by WS Payroll and TeamPay. One codebase, one setting: `BRAND=edify`. Nothing is forked, so
+every fix and feature reaches both brands on the same day.
+
+| What changes with `BRAND=edify` | Where |
+| --- | --- |
+| Product name, byline ("Run by WS Payroll and TeamPay"), firm name on firm-side roles ("WS Payroll client partner"), contact mailboxes, email sign-off | `src/brand.ts`, read by every screen, email, API message and assistant prompt |
+| Edify navy, pink and cream, Poppins, the Edify mark in the splash, favicon, top bar and staff app icons | `src/brand.ts`, the `[data-brand='edify']` block in `src/styles.css`, `staff/brand-edify/` |
+| Marketing site, sign-in, demo start page and legal pages | `site/edify/`, legal sources in `legal/edify/` (`npm run legal` writes both sets) |
+
+Rules for anyone writing a string a person will read: never type the product name, the firm's
+name or a mailbox. Use `BRAND.product`, `BRAND.firm`, `BRAND.firmShort`, `BRAND.supportEmail` and
+the rest. `npm run brand:check` builds the Edify release (web app, staff app, kiosk, API and site)
+and fails on any Preshift or Williams, Stanley & Co. mention; CI runs it on every pull request.
+Code identifiers, database keys and `PRESHIFT_*` environment variables are not brand and stay.
+
+Run it locally with `npm run dev:edify`. Deploy it as its own Vercel project from this repository
+with `BRAND=edify` set for build and runtime, its own `PRESHIFT_DATABASE_URL`, `PRESHIFT_SECRET_KEY`
+and `PRESHIFT_DOCUMENT_KEY`, and its own domain. The two deployments share no data.
+
 ## Deployment (Vercel)
 
 `npm run build:vercel` (set in `vercel.json`) writes `.vercel/output` with the Build Output API:
