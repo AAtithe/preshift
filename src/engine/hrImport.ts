@@ -819,7 +819,7 @@ export function importManagers(
     if (seen.has(email)) return void out.errors.push(`${where}: the same email twice; the first is used.`);
     if (/owner|director of the company|proprietor/.test(normal(cell('role')))) return void out.errors.push(`${where}: an owner is never made from a file. Invite them by hand in Access.`);
     const role = managerRoleOf(cell('role'));
-    if (!role) return void out.errors.push(`${where}: role "${cell('role')}" does not match a ${BRAND.product} role. Use general manager, assistant manager, area manager, head chef, supervisor, or a director or manager role.`);
+    if (!role) return void out.errors.push(`${where}: role "${cell('role')}" does not match ${BRAND.article} ${BRAND.product} role. Use general manager, assistant manager, area manager, head chef, supervisor, or a director or manager role.`);
     let siteIds: string[] | null = null;
     if (role.sites) {
       const names = cell('sites').split(/[,;/|]/).map((x) => x.trim()).filter(Boolean);

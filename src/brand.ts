@@ -18,6 +18,8 @@ export type Brand = {
   id: BrandId;
   /** The product, as written everywhere a person reads it: "Preshift Rota", "Edify Rota". */
   product: string;
+  /** The indefinite article before the product name: "a Preshift Rota", "an Edify Rota". */
+  article: 'a' | 'an';
   /** The short name, where the product name would read twice: "Preshift", "Edify". */
   short: string;
   /** The line under the wordmark. */
@@ -74,6 +76,7 @@ export type Brand = {
 const PRESHIFT: Brand = {
   id: 'preshift',
   product: 'Preshift Rota',
+  article: 'a',
   short: 'Preshift',
   byline: 'with Williams, Stanley & Co.',
   firm: 'Williams, Stanley & Co.',
@@ -111,6 +114,7 @@ const PRESHIFT: Brand = {
 const EDIFY: Brand = {
   id: 'edify',
   product: 'Edify Rota',
+  article: 'an',
   short: 'Edify',
   byline: 'Run by WS Payroll and TeamPay',
   firm: 'WS Payroll',

@@ -186,7 +186,7 @@ export function managerDigestEmail(to: string, name: string, count: number, sect
 
 /** The link that confirms a self sign-up: the person proves the inbox is theirs before any account exists. */
 export function signupEmail(to: string, name: string, business: string, link: string, hours: number): Mail {
-  const opening = `Thank you for starting a ${BRAND.product} trial for ${business}.`;
+  const opening = `Thank you for starting ${BRAND.article} ${BRAND.product} trial for ${business}.`;
   const setUp = 'Use this link to confirm this is your email, choose your password and open your new organisation. Choose one only you know.';
   const notes = [
     `The link works once and expires in ${hours} hours.`,
@@ -201,11 +201,11 @@ export function signupEmail(to: string, name: string, business: string, link: st
  * the page, so the sign-up form cannot be used to find out who has one.
  */
 export function signupExistingEmail(to: string, link: string): Mail {
-  const opening = `Someone asked to start a ${BRAND.product} trial with this email, which already signs in to ${BRAND.product}.`;
+  const opening = `Someone asked to start ${BRAND.article} ${BRAND.product} trial with this email, which already signs in to ${BRAND.product}.`;
   const setUp = 'If it was you, sign in with your usual password. Forgotten it? Use "Forgot your password?" on the sign-in page.';
   const notes = ['If it was not you, ignore this email. Nothing has changed.'];
   const text = [opening, setUp, '', link, '', ...notes, '', `${BRAND.mailSignoff}`].join('\n');
-  return { to, subject: `You already have a ${BRAND.product} account`, text, html: letter([opening, setUp], { label: `Sign in to ${BRAND.product}`, link }, notes) };
+  return { to, subject: `You already have ${BRAND.article} ${BRAND.product} account`, text, html: letter([opening, setUp], { label: `Sign in to ${BRAND.product}`, link }, notes) };
 }
 
 /**
