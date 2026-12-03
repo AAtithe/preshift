@@ -598,9 +598,13 @@ the rest. `npm run brand:check` builds the Edify release (web app, staff app, ki
 and fails on any Preshift or Williams, Stanley & Co. mention; CI runs it on every pull request.
 Code identifiers, database keys and `PRESHIFT_*` environment variables are not brand and stay.
 
-Run it locally with `npm run dev:edify`. Deploy it as its own Vercel project from this repository
-with `BRAND=edify` set for build and runtime, its own `PRESHIFT_DATABASE_URL`, `PRESHIFT_SECRET_KEY`
-and `PRESHIFT_DOCUMENT_KEY`, and its own domain. The two deployments share no data.
+Run it locally with `npm run dev:edify`. It is deployed as its own Vercel project, `edify-rota` in
+the Williams Stanley team, at https://edifyrota.williamsstanley.co, built from this repository with
+`BRAND=edify` for build and runtime and `PRESHIFT_PUBLIC_URL` and `PRESHIFT_APP_URL` set to that
+address. It needs its own database (a Neon integration on the project, or `PRESHIFT_DATABASE_URL`),
+`PRESHIFT_SECRET_KEY`, `PRESHIFT_DOCUMENT_KEY` and `CRON_SECRET`, set in Vercel and kept in the firm's
+password vault, never copied from the Preshift project. The two deployments share no data. DNS for
+the domain is a CNAME at Cloudflare to the target Vercel shows on the project's Domains page.
 
 ## Deployment (Vercel)
 
