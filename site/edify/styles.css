@@ -79,7 +79,7 @@ h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; font-weight: 800; l
 .lane i { position: absolute; top: 2px; bottom: 2px; left: var(--s); width: var(--w); font: 500 10.5px/22px var(--font); font-style: normal; padding: 0 8px; border-radius: 6px; background: var(--navy); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lane i.alt { background: #2b4360; }
 .lane i.gap { background: var(--pink-soft); color: var(--pink); border: 1.5px dashed var(--pink); font-weight: 600; }
-.mock-pnl { padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
+.mock-pnl { padding: 16px 18px 40px; display: grid; gap: 8px; align-content: start; }
 .mock-pnl .mono { color: var(--muted); }
 .mock-pnl strong { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--good); line-height: 1; }
 .meter { position: relative; height: 6px; border-radius: 6px; background: var(--sand); }
@@ -92,7 +92,7 @@ h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; font-weight: 800; l
 .mock-pnl dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
 .mock-pnl .total { border-bottom: 2px solid var(--navy); }
 .mock-pnl .total dt { color: var(--navy); font-weight: 600; }
-.scribble { position: absolute; right: 18px; bottom: -2px; font: 600 22px 'Caveat', cursive; color: var(--pink); transform: rotate(-3deg); }
+.scribble { position: absolute; right: 18px; bottom: 6px; font: 600 22px 'Caveat', cursive; color: var(--pink); transform: rotate(-3deg); }
 
 /* Strip */
 .strip { background: var(--navy); color: #f7e6d5; overflow: hidden; padding: 14px 0; }

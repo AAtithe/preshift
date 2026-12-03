@@ -84,7 +84,7 @@ async function nodeFunction(dir, entry, extra = {}) {
 
 // The assistant's calls to Claude can run for minutes, so the function gets the full allowance.
 // The brand is written into the API bundle too, so it carries only this brand's words (src/brand.ts).
-await nodeFunction(fn, { entryPoints: ['server/vercel.ts'], define: { __BRAND__: JSON.stringify(brand) } }, { maxDuration: 300 });
+await nodeFunction(fn, { entryPoints: ['server/vercel.ts'], define: { __BRAND__: JSON.stringify(brand) }, minifySyntax: true }, { maxDuration: 300 });
 // Swagger UI reads its assets from disk at runtime.
 const swaggerUi = path.dirname(require.resolve('@fastify/swagger-ui/package.json'));
 await cp(path.join(swaggerUi, 'static'), `${fn}/static`, { recursive: true });
