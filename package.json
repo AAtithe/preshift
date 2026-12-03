@@ -18,7 +18,9 @@
     "test:e2e": "playwright test",
     "stripe:prices": "tsx scripts/stripe-prices.ts",
     "whats-new": "tsx scripts/whats-new.ts",
-    "legal": "tsx scripts/legal-pages.ts"
+    "legal": "tsx scripts/legal-pages.ts",
+    "brand:check": "BRAND=edify node scripts/brand-check.mjs",
+    "dev:edify": "BRAND=edify node scripts/dev.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",

@@ -1,4 +1,5 @@
 import Fastify, { type FastifyInstance } from 'fastify';
+import { siteDir } from '../src/brand';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import { authenticate, loadApiKeys, type ApiKey } from './auth';
@@ -85,7 +86,7 @@ export interface BuildOptions {
   env?: NodeJS.ProcessEnv;
   /** Where the Swagger UI assets live when the server is bundled (Vercel). */
   docsBaseDir?: string;
-  /** The sign-in page. Defaults to site/login.html in the repository. */
+  /** The sign-in page. Defaults to login.html in the brand's site folder (src/brand.ts). */
   loginPage?: string;
   /** The built web app, served at /app/ to signed-in people only. Unset in development, where Vite serves it. */
   appDir?: string;
@@ -97,7 +98,7 @@ export interface BuildOptions {
   fetch?: typeof fetch;
   /** The public demo alongside customers: a sandbox per visitor at /demo. Defaults to PRESHIFT_DEMO=1. See server/demo.ts. */
   demo?: boolean;
-  /** The demo's start page. Defaults to site/demo.html in the repository. */
+  /** The demo's start page. Defaults to demo.html in the brand's site folder (src/brand.ts). */
   demoPage?: string;
   /** The clock (tests fix it). */
   now?: () => Date;
@@ -401,7 +402,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<{ app: Fasti
   // Billing through Stripe for organisations that signed themselves up (server/billing.ts).
   const stripe = stripeFromEnv(env);
   const signup = options.signup ?? env.PRESHIFT_SIGNUP === '1';
-  demoRoutes(app, store, { enabled: demo, appPath: '/app/', demoPage: options.demoPage ?? path.resolve('site/demo.html') });
+  demoRoutes(app, store, { enabled: demo, appPath: '/app/', demoPage: options.demoPage ?? path.resolve(siteDir(), 'demo.html') });
   signInRoutes(app, ctx, { demo, signup, stripe: !!stripe });
   signupRoutes(app, ctx, { enabled: signup, trialDays: trialDaysFromEnv(env) });
   stripeWebhookRoutes(app, ctx, stripe);
@@ -416,7 +417,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<{ app: Fasti
   kioskRoutes(app, ctx);
   assistantRoutes(app, store, { demoKey: demo ? env.PRESHIFT_DEMO_CLAUDE_KEY : undefined });
   webRoutes(app, store, {
-    loginPage: options.loginPage ?? path.resolve('site/login.html'),
+    loginPage: options.loginPage ?? path.resolve(siteDir(), 'login.html'),
     appDir: options.appDir,
     staffDir: options.staffDir,
     kioskDir: options.kioskDir,
