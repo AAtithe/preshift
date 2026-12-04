@@ -86,6 +86,12 @@ export interface BuildOptions {
   env?: NodeJS.ProcessEnv;
   /** Where the Swagger UI assets live when the server is bundled (Vercel). */
   docsBaseDir?: string;
+  /**
+   * How long one plugin may take to start, in ms (Fastify's default is 10 seconds; 0 turns the
+   * limit off). The Vercel entry turns it off: a serverless instance can be paused part-way through
+   * start-up, and on waking the timer fires at once and fails a start that was never slow.
+   */
+  pluginTimeout?: number;
   /** The sign-in page. Defaults to login.html in the brand's site folder (src/brand.ts). */
   loginPage?: string;
   /** The built web app, served at /app/ to signed-in people only. Unset in development, where Vite serves it. */
@@ -139,10 +145,13 @@ export function storeFromEnv(env: NodeJS.ProcessEnv): Store {
   return new PgStore((text, params) => sql(text, params) as Promise<Record<string, unknown>[]>);
 }
 
+/** An on/off environment variable: 1, true, yes or on, in any case and with stray spaces, is on. */
+export const switchedOn = (value: string | undefined) => ['1', 'true', 'yes', 'on'].includes((value ?? '').trim().toLowerCase());
+
 export async function buildApp(options: BuildOptions = {}): Promise<{ app: FastifyInstance; ctx: AppContext; routes: string[] }> {
   const env = options.env ?? process.env;
-  const demo = options.demo ?? env.PRESHIFT_DEMO === '1';
-  const app = Fastify({ logger: options.logger ?? false });
+  const demo = options.demo ?? switchedOn(env.PRESHIFT_DEMO);
+  const app = Fastify({ logger: options.logger ?? false, ...(options.pluginTimeout !== undefined ? { pluginTimeout: options.pluginTimeout } : {}) });
   // Every route as "METHOD /pattern", so a test can check each has a decision for the demo.
   const routes: string[] = [];
   app.addHook('onRoute', (r) => {
@@ -401,7 +410,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<{ app: Fasti
   const auth = authenticate(keys, store, { rateLimit: options.rateLimit });
   // Billing through Stripe for organisations that signed themselves up (server/billing.ts).
   const stripe = stripeFromEnv(env);
-  const signup = options.signup ?? env.PRESHIFT_SIGNUP === '1';
+  const signup = options.signup ?? switchedOn(env.PRESHIFT_SIGNUP);
   demoRoutes(app, store, { enabled: demo, appPath: '/app/', demoPage: options.demoPage ?? path.resolve(siteDir(), 'demo.html') });
   signInRoutes(app, ctx, { demo, signup, stripe: !!stripe });
   signupRoutes(app, ctx, { enabled: signup, trialDays: trialDaysFromEnv(env) });
