@@ -19,6 +19,7 @@ import { peopleOn, periodEntries, recordFor, resolvePeriod, summarise } from '..
 import { idParam, isoDate } from '../schemas';
 import { audit, type OrgData } from '../store';
 import { labourBasis, queueHours, sicknessIn } from './payroll';
+import { BRAND } from '../../src/brand';
 
 const scheduleBody = {
   type: 'object',
@@ -434,7 +435,7 @@ export function payPeriodRoutes(app: FastifyInstance, ctx: AppContext) {
         const inBatch = new Set(batch.lines.map((l) => l.employeeId));
         const undecided = org.state.employees.filter((e) => inBatch.has(e.id) && e.payrollReview?.differences.some((d) => d.pay));
         if (undecided.length) {
-          throw new HttpError(409, 'payroll_review', `Pay for ${undecided.map((e) => e.name).join(', ')} differs between Preshift Rota and TeamPay. Decide which is right in Payroll, then pass.`, undecided.map((e) => e.id));
+          throw new HttpError(409, 'payroll_review', `Pay for ${undecided.map((e) => e.name).join(', ')} differs between ${BRAND.product} and TeamPay. Decide which is right in Payroll, then pass.`, undecided.map((e) => e.id));
         }
       }
       const costs = accruedFor(org, ids, period.periodStart, period.periodEnd);

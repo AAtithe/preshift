@@ -24,6 +24,7 @@ import { emailSetting, linkFor, parseEmailSettings, sendMail, type Mail } from '
 import { isSandbox } from '../sandbox';
 import { idParam } from '../schemas';
 import { audit, type OrgData } from '../store';
+import { BRAND } from '../../src/brand';
 
 /**
  * The client's support desk is its WS client partner: a Williams, Stanley & Co. person holding the
@@ -72,7 +73,7 @@ export function deskEmail(to: string, client: string, t: SupportTicket, link: st
     t.steps ? `\nSteps to reproduce:\n${t.steps}` : '',
     t.hoursSavedPerWeek ? `\nWorth, by their estimate: ${t.hoursSavedPerWeek} hours a week` : '',
     '',
-    `Reply in Preshift Rota, under Help > Support for ${client}: ${link}`,
+    `Reply in ${BRAND.product}, under Help > Support for ${client}: ${link}`,
   ].filter((l, i, all) => l !== '' || all[i - 1] !== '');
   const text = lines.join('\n');
   return {
@@ -156,7 +157,7 @@ export function supportRoutes(app: FastifyInstance, ctx: AppContext) {
     {
       schema: {
         tags,
-        description: "Raises a question, a bug report or a feature idea, and tells the client's WS client partner. A bug says what it stops, which sets its severity.",
+        description: `Raises a question, a bug report or a feature idea, and tells the client's ${BRAND.firmShort} client partner. A bug says what it stops, which sets its severity.`,
         body: {
           type: 'object',
           additionalProperties: false,
@@ -230,7 +231,7 @@ export function supportRoutes(app: FastifyInstance, ctx: AppContext) {
     {
       schema: {
         tags,
-        description: "Adds to a ticket. From the client's WS client partner it is the desk's reply, and the first one stops the response clock.",
+        description: `Adds to a ticket. From the client's ${BRAND.firmShort} client partner it is the desk's reply, and the first one stops the response clock.`,
         params: idParam,
         body: { type: 'object', additionalProperties: false, required: ['body'], properties: { body: { type: 'string', minLength: 1, maxLength: 5000 } } },
       },
@@ -256,14 +257,14 @@ export function supportRoutes(app: FastifyInstance, ctx: AppContext) {
     {
       schema: {
         tags,
-        description: "Moves a ticket on. Only the client's WS client partner, the desk, may.",
+        description: `Moves a ticket on. Only the client's ${BRAND.firmShort} client partner, the desk, may.`,
         params: idParam,
         body: { type: 'object', additionalProperties: false, required: ['status'], properties: { status: { type: 'string', enum: Object.keys(STATUS_LABEL) } } },
       },
     },
     async (req) => {
       const { user, desk, org } = supportPerson(ctx, req);
-      if (!desk) throw new HttpError(403, 'forbidden', "Only the WS client partner answering this organisation's support moves a ticket on.");
+      if (!desk) throw new HttpError(403, 'forbidden', `Only the ${BRAND.firmShort} client partner answering this organisation's support moves a ticket on.`);
       const t = find(org, req.params.id);
       const now = new Date().toISOString();
       t.status = req.body.status;

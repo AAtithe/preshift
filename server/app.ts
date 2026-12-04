@@ -1,4 +1,5 @@
 import Fastify, { type FastifyInstance } from 'fastify';
+import { BRAND, siteDir } from '../src/brand';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import { authenticate, loadApiKeys, type ApiKey } from './auth';
@@ -85,7 +86,13 @@ export interface BuildOptions {
   env?: NodeJS.ProcessEnv;
   /** Where the Swagger UI assets live when the server is bundled (Vercel). */
   docsBaseDir?: string;
-  /** The sign-in page. Defaults to site/login.html in the repository. */
+  /**
+   * How long one plugin may take to start, in ms (Fastify's default is 10 seconds; 0 turns the
+   * limit off). The Vercel entry turns it off: a serverless instance can be paused part-way through
+   * start-up, and on waking the timer fires at once and fails a start that was never slow.
+   */
+  pluginTimeout?: number;
+  /** The sign-in page. Defaults to login.html in the brand's site folder (src/brand.ts). */
   loginPage?: string;
   /** The built web app, served at /app/ to signed-in people only. Unset in development, where Vite serves it. */
   appDir?: string;
@@ -97,7 +104,7 @@ export interface BuildOptions {
   fetch?: typeof fetch;
   /** The public demo alongside customers: a sandbox per visitor at /demo. Defaults to PRESHIFT_DEMO=1. See server/demo.ts. */
   demo?: boolean;
-  /** The demo's start page. Defaults to site/demo.html in the repository. */
+  /** The demo's start page. Defaults to demo.html in the brand's site folder (src/brand.ts). */
   demoPage?: string;
   /** The clock (tests fix it). */
   now?: () => Date;
@@ -138,10 +145,13 @@ export function storeFromEnv(env: NodeJS.ProcessEnv): Store {
   return new PgStore((text, params) => sql(text, params) as Promise<Record<string, unknown>[]>);
 }
 
+/** An on/off environment variable: 1, true, yes or on, in any case and with stray spaces, is on. */
+export const switchedOn = (value: string | undefined) => ['1', 'true', 'yes', 'on'].includes((value ?? '').trim().toLowerCase());
+
 export async function buildApp(options: BuildOptions = {}): Promise<{ app: FastifyInstance; ctx: AppContext; routes: string[] }> {
   const env = options.env ?? process.env;
-  const demo = options.demo ?? env.PRESHIFT_DEMO === '1';
-  const app = Fastify({ logger: options.logger ?? false });
+  const demo = options.demo ?? switchedOn(env.PRESHIFT_DEMO);
+  const app = Fastify({ logger: options.logger ?? false, ...(options.pluginTimeout !== undefined ? { pluginTimeout: options.pluginTimeout } : {}) });
   // Every route as "METHOD /pattern", so a test can check each has a decision for the demo.
   const routes: string[] = [];
   app.addHook('onRoute', (r) => {
@@ -200,10 +210,10 @@ export async function buildApp(options: BuildOptions = {}): Promise<{ app: Fasti
   await app.register(swagger, {
     openapi: {
       info: {
-        title: 'Preshift Rota API',
+        title: `${BRAND.product} API`,
         version: '1.0.0',
         description:
-          'Rota, time and attendance, and payroll for UK hospitality. Every Preshift Rota screen runs on this API, ' +
+          `Rota, time and attendance, and payroll for UK hospitality. Every ${BRAND.product} screen runs on this API, ` +
           'and payroll is native to TeamPay: starters, leavers and approved hours flow to TeamPay, and pay runs flow back ' +
           'to reconcile against the labour accrual. Access is role based, scoped by site, and checked for paired duties.\n\n' +
           'Authenticate with `Authorization: Bearer psk_...`, a key a person with the settings permission makes under Settings, API keys, limited to the scopes ' +
@@ -400,8 +410,8 @@ export async function buildApp(options: BuildOptions = {}): Promise<{ app: Fasti
   const auth = authenticate(keys, store, { rateLimit: options.rateLimit });
   // Billing through Stripe for organisations that signed themselves up (server/billing.ts).
   const stripe = stripeFromEnv(env);
-  const signup = options.signup ?? env.PRESHIFT_SIGNUP === '1';
-  demoRoutes(app, store, { enabled: demo, appPath: '/app/', demoPage: options.demoPage ?? path.resolve('site/demo.html') });
+  const signup = options.signup ?? switchedOn(env.PRESHIFT_SIGNUP);
+  demoRoutes(app, store, { enabled: demo, appPath: '/app/', demoPage: options.demoPage ?? path.resolve(siteDir(), 'demo.html') });
   signInRoutes(app, ctx, { demo, signup, stripe: !!stripe });
   signupRoutes(app, ctx, { enabled: signup, trialDays: trialDaysFromEnv(env) });
   stripeWebhookRoutes(app, ctx, stripe);
@@ -416,7 +426,7 @@ export async function buildApp(options: BuildOptions = {}): Promise<{ app: Fasti
   kioskRoutes(app, ctx);
   assistantRoutes(app, store, { demoKey: demo ? env.PRESHIFT_DEMO_CLAUDE_KEY : undefined });
   webRoutes(app, store, {
-    loginPage: options.loginPage ?? path.resolve('site/login.html'),
+    loginPage: options.loginPage ?? path.resolve(siteDir(), 'login.html'),
     appDir: options.appDir,
     staffDir: options.staffDir,
     kioskDir: options.kioskDir,

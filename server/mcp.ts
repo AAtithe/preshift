@@ -11,15 +11,16 @@ import { hasScope, type Scope } from './auth';
 import { ORG_HEADER, resourceMetadataUrl } from './oauth';
 import { isoDate, minute } from './schemas';
 import type { Store } from './store';
+import { BRAND } from '../src/brand';
 
 /** Newest first. A client asking for one of these gets it; anything else gets the newest. */
 export const MCP_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
-const SERVER_INFO = { name: 'preshift', title: 'Preshift Rota', version: '1.0.0' };
+const SERVER_INFO = { name: 'preshift', title: `${BRAND.product}`, version: '1.0.0' };
 
 const INSTRUCTIONS =
-  'Preshift Rota is the rota, time and payroll system for UK hospitality run with Williams, Stanley & Co. ' +
-  'One connection can reach several organisations (a person at Williams, Stanley & Co. works across many clients): ' +
+  `${BRAND.product} is the rota, time and payroll system for UK hospitality run with ${BRAND.firm} ` +
+  `One connection can reach several organisations (a person at ${BRAND.firm} works across many clients): ` +
   'call list_organisations first, and pass organisation on every other tool whenever it lists more than one. ' +
   'Then use list_sites and list_roles to learn the ids. Weeks start on Monday: pass weekStart as that Monday (YYYY-MM-DD). ' +
   'Money is in pounds, sales are net of VAT, and minutes count from midnight (600 is 10:00). ' +
@@ -334,7 +335,7 @@ async function callTool(app: FastifyInstance, store: Store, req: FastifyRequest,
   const text = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
   return {
     result: {
-      content: [{ type: 'text', text: isError ? `Preshift Rota refused (${res.statusCode}): ${text}` : text }],
+      content: [{ type: 'text', text: isError ? `${BRAND.product} refused (${res.statusCode}): ${text}` : text }],
       ...(data && typeof data === 'object' && !Array.isArray(data) && !isError ? { structuredContent: data } : {}),
       isError,
     },
@@ -417,7 +418,7 @@ export function mcpRoutes(app: FastifyInstance, store: Store, auth: (req: Fastif
 
   // Stateless: no server-sent event stream and no session to end.
   const notHere = async (_req: FastifyRequest, reply: FastifyReply) =>
-    reply.code(405).header('allow', 'POST').send({ error: 'method_not_allowed', message: 'The Preshift Rota connector answers POST only' });
+    reply.code(405).header('allow', 'POST').send({ error: 'method_not_allowed', message: `The ${BRAND.product} connector answers POST only` });
   app.get('/mcp', hidden, notHere);
   app.delete('/mcp', hidden, notHere);
 }

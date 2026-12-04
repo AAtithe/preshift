@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ComponentType, type LazyExoticComponent, type ReactNode } from 'react';
+import { BRAND } from '../brand';
 import { tradedWeek } from '../engine/actuals';
 import type { UnfilledGap } from '../engine/autoschedule';
 import { checkWeek } from '../engine/compliance';
@@ -184,7 +185,7 @@ export function App() {
       <Splash>
         {error && (
           <>
-            <p className="splash-error" role="alert">{error === BUSY ? error : `Cannot reach Preshift Rota: ${error}`}</p>
+            <p className="splash-error" role="alert">{error === BUSY ? error : `Cannot reach ${BRAND.product}: ${error}`}</p>
             <button className="primary" onClick={() => void actions.reload()}>Try again</button>
           </>
         )}
@@ -197,7 +198,7 @@ export function App() {
     return (
       <div className="first-run">
         <div className="wordmark">
-          Preshift Rota<span className="wordmark-with">with Williams, Stanley &amp; Co.</span>
+          {BRAND.product}<span className="wordmark-with">{BRAND.byline}</span>
         </div>
         <Suspense fallback={<ScreenLoading />}>
           <SetupView state={state} isAdmin onSaved={async () => { setContinueSetup(true); await actions.reload(); }} />
@@ -212,13 +213,13 @@ export function App() {
     return (
       <div className="first-run">
         <div className="wordmark">
-          Preshift Rota<span className="wordmark-with">with Williams, Stanley &amp; Co.</span>
+          {BRAND.product}<span className="wordmark-with">{BRAND.byline}</span>
         </div>
         <section className="settings-card first-run-welcome">
           <h2>Welcome{me?.user?.name ? `, ${me.user.name.split(' ')[0]}` : ''}. Two steps and you are ready to build your first rota.</h2>
           <ol className="small">
             <li>
-              <strong>Set up your authenticator app.</strong> As owner you can change pay, payroll and who has access, so Preshift Rota
+              <strong>Set up your authenticator app.</strong> As owner you can change pay, payroll and who has access, so {BRAND.product}{' '}
               asks for a code from your phone before switching those on. It takes two minutes: scan a QR code, type the code it shows,
               and keep the recovery codes somewhere safe.
             </li>
@@ -257,10 +258,10 @@ function Splash({ children }: { children?: ReactNode }) {
   return (
     <div className="splash" aria-busy={!children} aria-live="polite">
       <div className="splash-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" /><path d="M11 23V9h6.2a4.6 4.6 0 0 1 0 9.2H11" /></svg>
+        <svg viewBox="0 0 32 32" dangerouslySetInnerHTML={{ __html: BRAND.markSvg }} />
       </div>
-      <div className="splash-word">Preshift Rota<span>with Williams, Stanley &amp; Co.</span></div>
-      {children ?? <div className="splash-bar" role="progressbar" aria-label="Loading Preshift Rota"><span /></div>}
+      <div className="splash-word">{BRAND.product}<span>{BRAND.byline}</span></div>
+      {children ?? <div className="splash-bar" role="progressbar" aria-label={`Loading ${BRAND.product}`}><span /></div>}
     </div>
   );
 }
@@ -654,7 +655,7 @@ function Workspace({ state, me, error, setError, actions, continueSetup }: { sta
     <div className="workspace">
       <header className="topbar">
         <div className="wordmark">
-          Preshift Rota<span className="wordmark-with">with Williams, Stanley &amp; Co.</span>
+          {BRAND.product}<span className="wordmark-with">{BRAND.byline}</span>
         </div>
         <TopNav
           groups={nav}
@@ -751,7 +752,7 @@ function Workspace({ state, me, error, setError, actions, continueSetup }: { sta
                     <input type="hidden" name="fresh" value="1" />
                     <button type="submit" className="link">Start again</button>
                   </form>
-                  <a className="button primary" href="mailto:hello@preshift.co.uk?subject=Preshift%20Rota%20demo">Book a demo</a>
+                  <a className="button primary" href={`mailto:${BRAND.helloEmail}?subject=${encodeURIComponent(`${BRAND.product} demo`)}`}>Book a demo</a>
                 </span>
               </div>
             )}
@@ -1103,7 +1104,7 @@ function Workspace({ state, me, error, setError, actions, continueSetup }: { sta
             </main>
 
             <footer className="foot">
-              <span>UK rates 2026/27. Running on the Preshift Rota API.</span>
+              <span>UK rates 2026/27. Running on the {BRAND.product} API.</span>
             </footer>
           </div>
         </div>

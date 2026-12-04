@@ -12,6 +12,7 @@ import { secure } from './access';
 import { checkPin, clearPin, issuePin } from '../kioskPin';
 import { replaceSite, tapCard } from './clocking';
 import { clockIn, clockOut, endBreak, onBreak, startBreak } from './time';
+import { BRAND } from '../../src/brand';
 
 // The kiosk: a shared iPad at one site's staff entrance that can clock people in and out and do
 // nothing else. A manager turns the iPad into a kiosk while signed in on it, in person, and is
@@ -216,7 +217,7 @@ export function kioskAdminRoutes(app: FastifyInstance, ctx: AppContext) {
       g.allow('team.manage', site.id);
       // A key has no device to pair: the credential would go to whatever holds the key.
       if (!req.principal.email) {
-        throw new HttpError(403, 'session_only', 'Pair a kiosk on the iPad itself: sign in to Preshift Rota there and choose Turn this iPad into a kiosk.');
+        throw new HttpError(403, 'session_only', `Pair a kiosk on the iPad itself: sign in to ${BRAND.product} there and choose Turn this iPad into a kiosk.`);
       }
       const kiosk: Kiosk = { id: `ksk_${randomUUID().slice(0, 12)}`, siteId: site.id, name: req.body.name.trim(), pairedBy: actorName(g), pairedAt: new Date().toISOString() };
       const secret = randomBytes(32).toString('base64url');

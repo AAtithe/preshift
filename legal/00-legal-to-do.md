@@ -122,6 +122,31 @@ and the ASA can act on the copy regardless of the contract. Rewrite before anyth
 | S4 | 1 | Insurance. WS professional indemnity (£3m, per the WS terms) covers accountancy services and almost certainly does not cover a software product. Obtain technology errors and omissions and cyber cover in the contracting entity, then set the caps in Terms 13.5 and 13.6 to match |
 | S5 | 3 | Business continuity: backup restore test, and what customers are told if the Service is unavailable on rota publishing day |
 
+## E. Edify Rota: the white-label brand (added 3 December 2026)
+
+Edify Rota is the same product shipped under Edify's brand (`BRAND=edify`, `src/brand.ts`). Its legal
+sources are `legal/edify/*.md`, published from `site/edify/` at the same addresses (/terms, /privacy,
+/dpa, /staff-terms, /cookies, /subprocessors) on the Edify deployment. `npm run legal` writes both sets.
+
+Decided 3 December 2026: Edify Software Limited (trading as Edify Systems, company number 13107360,
+registered office 3rd Floor The Coade, 98 Vauxhall Walk, London SE11 5EL) is the contracting party
+and provider of Edify Rota. TeamPay Payroll Limited, trading as WS Payroll (company number 17197586,
+144 Great Portland Street, London W1W 6QT), runs and operates the service for Edify, including
+payroll through TeamPay, as Edify's subcontractor and sub-processor. Complaints, notices and the
+contact block go to Edify. Mailboxes confirmed: hello@edifysystems.io, support@edifysystems.io and
+security@edifysystems.io.
+
+| Ref | Item | Owner |
+| --- | --- | --- |
+| E1 | Solicitor review of every `legal/edify/*.md` document before the Edify deployment takes sign-ups (as A4 for the default brand) | Solicitor |
+| E2 | Written subcontract and Article 28 processing agreement between Edify Software Limited and TeamPay Payroll Limited (trading as WS Payroll), covering running the service, support, customer operations and sub-sub-processors | Edify and WS Payroll |
+| E3 | Confirm "WS Payroll" is registered as a business name of TeamPay Payroll Limited and shown on its letters, emails and website as the Companies Act trading disclosure rules require | WS Payroll |
+| E4 | The registered office of TeamPay Payroll Limited is published in the Edify documents without the "c/o" line the default brand uses. Confirm it matches Companies House | WS Payroll |
+| E5 | Edify's ICO registration covers Edify Rota as a processor service; WS Payroll's covers its sub-processing | Edify and WS Payroll |
+| E6 | Clause 9.4 of the Edify Terms (WS Payroll payroll clients get Edify Rota within their payroll agreement): confirm the commercial arrangement, or remove the clause | Edify and WS Payroll |
+| E7 | Stripe: who the merchant of record is for Edify Rota self-serve subscriptions, and that invoices name Edify Software Limited | Edify |
+| E8 | The staff privacy insert (`legal/edify/04-staff-privacy-notice-template.md`) offered in the Edify app's Help | Product |
+
 ## W. Williams, Stanley & Co.'s own terms: found while adapting them
 
 These are not Preshift items, but they came up from reading the June 2025 WS Standard Terms of
@@ -148,4 +173,5 @@ Business, and they matter more than anything above because every WS client is on
 | `legal/05-staff-terms-of-use.md` | Staff app first sign-in screen | Staff app |
 | `legal/06-cookie-notice.md` | Cookies and storage | /cookies |
 | `legal/07-subprocessors.md` | Sub-processor list | /subprocessors |
+| `legal/edify/*.md` | The same set for Edify Rota (section E) | Same addresses, Edify deployment |
 | To write | Group Plan Order Form (C7), DPIA (D1), breach procedure (D6), records of processing (D4), JV agreement (A2) | Internal |

@@ -12,7 +12,7 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "noEmit": true,
-    "types": ["vitest/globals", "node"]
+    "types": ["vitest/globals", "node", "vite/client"]
   },
   "include": ["src", "server", "e2e", "playwright.config.ts", "scripts/whats-new.ts", "scripts/legal-pages.ts"]
 }

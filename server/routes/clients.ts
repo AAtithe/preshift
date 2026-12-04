@@ -15,6 +15,7 @@ import { isSandbox } from '../sandbox';
 import { audit, orgsOfAccount, type OrgData, type UserRecord } from '../store';
 import { EMAIL, normalise, orgName } from './access';
 import { issueInvite } from './users';
+import { BRAND } from '../../src/brand';
 
 // Clients, for Williams, Stanley & Co. One page per WS person listing the client organisations they
 // hold a WS role in, how far each is through onboarding, and what needs attention; and the one way
@@ -56,7 +57,7 @@ function wsRolesIn(org: OrgData, email: string, today: string): string[] {
 async function accountOf(ctx: AppContext, req: FastifyRequest): Promise<UserRecord> {
   const email = req.principal.email;
   const account = email && !req.principal.userId ? await ctx.store.getUser(email) : null;
-  if (!account) throw new HttpError(403, 'forbidden', 'Clients are listed for a signed-in Williams, Stanley & Co. person, not for a key.');
+  if (!account) throw new HttpError(403, 'forbidden', `Clients are listed for a signed-in ${BRAND.firm} person, not for a key.`);
   return account;
 }
 
@@ -68,13 +69,13 @@ function clientPartner(req: FastifyRequest, org: OrgData, account: UserRecord, t
   const actor = actorOf(req, org, today);
   const user = actor.kind === 'user' ? actor.user : null;
   if (!user || user.audience !== 'ws' || !user.memberships.some((m) => m.roleId === 'ws_partner' && live(m, today) && !m.siteIds)) {
-    throw new HttpError(403, 'forbidden', 'Clients are added by a Williams, Stanley & Co. client partner.');
+    throw new HttpError(403, 'forbidden', `Clients are added by a ${BRAND.firm} client partner.`);
   }
   if (!canOrgWide(user, 'users.manage', today)) {
     throw new HttpError(403, 'forbidden', `${user.name} needs to enter their authenticator code to add a client.`);
   }
   if (account.orgId !== org.orgId) {
-    throw new HttpError(409, 'not_home', 'Add clients from your own Williams, Stanley & Co. organisation, whose email sends the invitation. Switch to it first.');
+    throw new HttpError(409, 'not_home', `Add clients from your own ${BRAND.firm} organisation, whose email sends the invitation. Switch to it first.`);
   }
   return user;
 }
@@ -119,7 +120,7 @@ export interface ClientSummary {
 /** Why this client cannot be removed, or null. Once the client has signed in, it is theirs. */
 export function removalBlock(org: OrgData): string | null {
   if (org.users.some((u) => u.audience !== 'ws' && (u.status === 'active' || u.activatedAt))) {
-    return 'Someone at the client has signed in, so the client runs its own organisation now. Ask its owner to remove Williams, Stanley & Co. instead.';
+    return `Someone at the client has signed in, so the client runs its own organisation now. Ask its owner to remove ${BRAND.firm} instead.`;
   }
   if (org.state.sites.length > 0 || org.state.employees.length > 0) return 'The client already has sites or people set up.';
   return null;
@@ -170,7 +171,7 @@ export async function summarise(ctx: AppContext, org: OrgData, roles: string[], 
   if (stage === 'live' && lastActivity && lastActivity.slice(0, 10) < addDays(today, -QUIET_DAYS)) attention.push(`Nothing changed since ${lastActivity.slice(0, 10)}.`);
   // WS on a card customer: if the firm now bills them too, they would pay twice.
   if (roles.length && billing.mode === 'card' && standing !== 'lapsed') {
-    attention.push('Pays Preshift Rota by card through Stripe. If the firm now bills them, customer operations moves them to engagement billing.');
+    attention.push(`Pays ${BRAND.product} by card through Stripe. If the firm now bills them, customer operations moves them to engagement billing.`);
   }
   if (billing.mode === 'to-card' && standing === 'trial') attention.push(`Off the engagement: to subscribe by card by ${billing.from!.slice(0, 10)}.`);
   if (record?.fromEngagement && standing === 'lapsed') attention.push('Left the engagement and has not subscribed: changes are paused.');
@@ -225,7 +226,7 @@ export function clientRoutes(app: FastifyInstance, ctx: AppContext, options: { s
   const tags = ['Clients'];
   const today = () => ctx.store.todayISO();
 
-  app.get('/v1/clients', { schema: { tags, description: 'The client organisations the signed-in Williams, Stanley & Co. person holds a role in, with onboarding progress and what needs attention.' } }, async (req) => {
+  app.get('/v1/clients', { schema: { tags, description: `The client organisations the signed-in ${BRAND.firm} person holds a role in, with onboarding progress and what needs attention.` } }, async (req) => {
     const account = await accountOf(ctx, req);
     const here = orgOf(req);
     const out: ClientSummary[] = [];
@@ -253,8 +254,8 @@ export function clientRoutes(app: FastifyInstance, ctx: AppContext, options: { s
       schema: {
         tags,
         description:
-          'Adds a client: a new organisation with the caller as its WS client partner, and an invitation for its owner, emailed to the owner alone. ' +
-          'Needs a WS client partner with their authenticator, in their home organisation, with email set up.',
+          `Adds a client: a new organisation with the caller as its ${BRAND.firmShort} client partner, and an invitation for its owner, emailed to the owner alone. ` +
+          `Needs a ${BRAND.firmShort} client partner with their authenticator, in their home organisation, with email set up.`,
         body: {
           type: 'object',
           required: ['name', 'ownerName', 'ownerEmail'],
@@ -276,7 +277,7 @@ export function clientRoutes(app: FastifyInstance, ctx: AppContext, options: { s
       const ownerEmail = normalise(req.body.ownerEmail);
       if (!name || !ownerName) throw new HttpError(400, 'invalid_request', 'Give the client\'s name and the owner\'s name.');
       if (!EMAIL.test(ownerEmail)) throw new HttpError(400, 'invalid_request', 'That is not an email address.');
-      if (ownerEmail === account.email) throw new HttpError(422, 'own_email', 'The owner is the client\'s own person, never someone at Williams, Stanley & Co.');
+      if (ownerEmail === account.email) throw new HttpError(422, 'own_email', `The owner is the client's own person, never someone at ${BRAND.firm}`);
       // Checked before anything is made, so a client is never left with an owner nobody can reach.
       if (!parseEmailSettings(await ctx.store.getSetting(emailSetting(home.orgId)))) {
         throw new HttpError(409, 'email_only', 'A client owner\'s invitation only ever goes to their own email. Set up email under Settings first.');
@@ -370,8 +371,8 @@ export function clientRoutes(app: FastifyInstance, ctx: AppContext, options: { s
       schema: {
         tags,
         description:
-          'Moves a client off billing under its WS engagement onto paying by card through Stripe, with a date to subscribe by ' +
-          `(default ${CARD_GRACE_DAYS} days, at most ${CARD_GRACE_MAX_DAYS}). Only the client's WS client partner, once its owner has signed in.`,
+          `Moves a client off billing under its ${BRAND.firmShort} engagement onto paying by card through Stripe, with a date to subscribe by ` +
+          `(default ${CARD_GRACE_DAYS} days, at most ${CARD_GRACE_MAX_DAYS}). Only the client's ${BRAND.firmShort} client partner, once its owner has signed in.`,
         params: { type: 'object', required: ['orgId'], properties: { orgId: { type: 'string' } } },
         body: { type: ['object', 'null'], additionalProperties: false, properties: { payBy: { type: 'string', format: 'date' } } },
       },

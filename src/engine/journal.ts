@@ -3,6 +3,7 @@ import { employmentAllowanceWeek } from './allowance';
 import { weekCost } from './cost';
 import { addDays } from './time';
 import { toilBalance } from './toil';
+import { BRAND } from '../brand';
 
 /** Nominal codes for on-costs and the balancing control account. */
 export interface JournalAccounts {
@@ -54,7 +55,7 @@ export function rotaJournal(
   accounts: JournalAccounts = DEFAULT_ACCOUNTS,
 ): JournalLine[] {
   const date = addDays(weekStartDate, 6);
-  const narration = `Preshift Rota labour accrual w/e ${date}`;
+  const narration = `${BRAND.product} labour accrual w/e ${date}`;
   const lines: JournalLine[] = [];
   const entityOf = (id: string) => state.entities.find((e) => e.id === id);
 

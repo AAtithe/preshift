@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 // The parts of Preshift Rota an organisation can switch off. Shared by the API, which keeps the list an
 // organisation has switched off and refuses an unknown or core one, and the browser, which hides
 // the sections behind a switched-off feature from everyone.
@@ -42,7 +43,7 @@ export const FEATURES: FeatureDef[] = [
   },
   {
     id: 'rotaai', label: 'AI rota writing', group: 'Planning', tabs: [],
-    about: 'The rota assistant drafts or reshapes a week from a request, and Claude can build one through the Preshift Rota connector.',
+    about: `The rota assistant drafts or reshapes a week from a request, and Claude can build one through the ${BRAND.product} connector.`,
     offMeans: 'Managers write the rota themselves. Build from forecast and single shift changes still work; no AI draft can be saved.',
   },
   {
@@ -60,7 +61,7 @@ export const FEATURES: FeatureDef[] = [
   {
     id: 'tronc', label: 'Tronc', group: 'Hours and pay', tabs: ['tronc'],
     about: 'Tips and service charge shared out by the tronc run, ready for payroll.',
-    offMeans: 'Only for a business that does not run a tronc through Preshift Rota. Tips law still applies.',
+    offMeans: `Only for a business that does not run a tronc through ${BRAND.product}. Tips law still applies.`,
   },
   {
     id: 'pay', label: 'Pay approvals', group: 'Hours and pay', tabs: ['pay'],
@@ -105,7 +106,7 @@ export const FEATURES: FeatureDef[] = [
   },
   {
     id: 'programme', label: 'Labour programme', group: 'Finance', tabs: ['programme'],
-    about: 'The labour programme with WS: the ladder, milestones, the verified saving and benchmarks.',
+    about: `The labour programme with ${BRAND.firmShort}: the ladder, milestones, the verified saving and benchmarks.`,
   },
   {
     id: 'prime', label: 'Prime cost', group: 'Finance', tabs: ['prime'],
@@ -122,7 +123,7 @@ export const FEATURES: FeatureDef[] = [
   {
     id: 'close', label: 'Close', group: 'Finance', tabs: ['close'],
     about: 'The labour accrual journal for the month-end close, ready to post.',
-    offMeans: 'Only where labour is accrued another way. WS runs the 3-day close from this.',
+    offMeans: `Only where labour is accrued another way. ${BRAND.words.closeRunBy} from this.`,
   },
 ];
 

@@ -7,11 +7,14 @@ import { formatPence, PRICING } from '../src/engine/pricing';
 // publishes must be what Stripe charges and the Billing page quotes: this fails the build when the
 // two drift, so a price change is made in src/engine/pricing.ts and the site together.
 
-const site = (file: string) => readFileSync(path.resolve(__dirname, '../site', file), 'utf8');
+// Each brand's site (src/brand.ts) carries its own copy, and both are held to the engine.
+const SITES = ['site', 'site/edify'];
 
-describe('published prices', () => {
+describe.each(SITES)('published prices on %s', (dir) => {
+  const site = (file: string) => readFileSync(path.resolve(__dirname, '..', dir, file), 'utf8');
   const script = site('main.js');
-  const page = site('index.html');
+  // Either spelling of the pound sign.
+  const page = site('index.html').replace(/&pound;(?=\d)/g, '£');
 
   it('the site calculator uses the same figures as the engine', () => {
     const block = script.match(/const PRICING = (\{[\s\S]*?\n\});/)?.[1];
@@ -30,13 +33,17 @@ describe('published prices', () => {
     expect(page).toContain(`Sites 1 to ${first.to}`);
     expect(page).toContain(`Sites ${second.from} to ${PRICING.selfServeMaxSites}`);
     expect(page).toContain(`More than ${PRICING.selfServeMaxSites} sites`);
-    expect(page).toContain(`From &pound;${first.monthlyPence / 100} per site a month`);
     expect(page).toContain(`>${formatPence(first.monthlyPence)}<`);
     expect(page).toContain(`>${formatPence(second.monthlyPence)}<`);
     expect(page).toContain(`${PRICING.trialDays} days free`);
     expect(page).toContain(`${['zero', 'one', 'two', 'three'][12 - PRICING.annualMonthsCharged]} months free`);
+    expect(page).toContain(`VAT at ${PRICING.vatRate * 100}%`);
+  });
+
+  // The founding offer is Preshift Rota's launch offer; the Edify site does not make it.
+  it.runIf(dir === 'site')('the headline price and the founding offer', () => {
+    expect(page).toContain(`From £${PRICING.bands[0].monthlyPence / 100} per site a month`);
     expect(page).toContain(`${PRICING.founding.percentOff}% off for two years`);
     expect(page).toContain(`less ${PRICING.founding.percentOff}% for ${PRICING.founding.months} months`);
-    expect(page).toContain(`VAT at ${PRICING.vatRate * 100}%`);
   });
 });

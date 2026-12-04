@@ -18,6 +18,7 @@ import { actorOf, guard } from '../guard';
 import { isSandbox } from '../sandbox';
 import { assertRotaOpen } from '../payPeriods';
 import { audit, type OrgData } from '../store';
+import { BRAND } from '../../src/brand';
 
 type SiteWeek = { siteId: string; weekStart: string };
 type Range = { siteId?: string; from?: string; to?: string };
@@ -89,7 +90,7 @@ export function insightRoutes(app: FastifyInstance, ctx: AppContext) {
   const requireLead = async (req: FastifyRequest) => {
     const actor = actorOf(req, orgOf(req), ctx.store.todayISO());
     const ok = actor.kind === 'user' ? canOrgWide(actor.user, 'programme.lead', ctx.store.todayISO()) : actor.ws === true;
-    if (!ok) throw new HttpError(403, 'forbidden', 'Only the Williams, Stanley & Co. client partner can sign off the programme');
+    if (!ok) throw new HttpError(403, 'forbidden', `Only the ${BRAND.firm} client partner can sign off the programme`);
   };
   const lead = { preHandler: [requireScope('rota:write'), requireLead] };
   const today = () => londonToday(ctx);
@@ -104,7 +105,7 @@ export function insightRoutes(app: FastifyInstance, ctx: AppContext) {
 
   app.put<{ Body: { rows: HourActual[] } }>(
     '/v1/actuals',
-    { ...write, schema: { tags: ['Forecast'], description: 'Preshift Rota Reports, or the till, pushes what each hour actually took. Upserts by site, date and hour.', body: forecastBody } },
+    { ...write, schema: { tags: ['Forecast'], description: `${BRAND.product} Reports, or the till, pushes what each hour actually took. Upserts by site, date and hour.`, body: forecastBody } },
     async (req) => {
       const org = orgOf(req);
       // What a site took is demand data, as takings are.

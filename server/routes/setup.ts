@@ -9,10 +9,11 @@ import { actorName, guard } from '../guard';
 import { setupBody } from '../schemas';
 import { seedUsers } from '../seedUsers';
 import { audit, type OrgData } from '../store';
+import { BRAND } from '../../src/brand';
 
 const SAMPLE_EMPLOYEE = new RegExp(`^(${SAMPLE_SITE_IDS.join('|')})-\\d+$`);
 /** Sample HR records are stamped with this author, so they can be told from real ones. */
-const SAMPLE_HR_AUTHOR = 'Preshift Rota demo';
+const SAMPLE_HR_AUTHOR = `${BRAND.product} demo`;
 
 const sampleUserIds = (today: string) => new Set(seedUsers(today).users.map((u) => u.id));
 

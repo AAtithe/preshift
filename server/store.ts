@@ -93,6 +93,7 @@ export interface AuthenticatorRecord {
 
 export type { MailKind } from '../src/engine/mail';
 import type { MailKind, MailStatus } from '../src/engine/mail';
+import { BRAND } from '../src/brand';
 export type MailEventType = MailStatus;
 
 export interface MailRecord {
@@ -849,7 +850,7 @@ export class PgStore implements Store {
         throw new HttpError(
           503,
           'database_not_dedicated',
-          'This database already belongs to another system, so Preshift Rota will not use it. Give Preshift Rota its own Neon database.',
+          `This database already belongs to another system, so ${BRAND.product} will not use it. Give ${BRAND.product} its own Neon database.`,
         );
       }
       await this.query('create schema if not exists preshift', []);

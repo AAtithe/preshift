@@ -2,6 +2,7 @@ import type { AccessReview, Membership, User } from '../src/engine/access';
 import { sealingKey, seal } from './secrets';
 import type { AuthenticatorRecord } from './store';
 import { addDays } from '../src/engine/time';
+import { BRAND } from '../src/brand';
 
 // Demo people for the two London sites. Chosen so the Access overview has real
 // things to show: a GM who approves her own hours, a dormant area manager,
@@ -27,9 +28,9 @@ export function seedUsers(today: string): { users: User[]; reviews: AccessReview
     ['usr_sup', 'Grace Mensah', 'grace@marylebonegroup.example', 'Floor Supervisor', 'operator', [['supervisor', ['mar']]], { employeeId: 'mar-7', lastSeenAt: at(-1) }],
     ['usr_am_shd', 'Zoe Hart', 'zoe@marylebonegroup.example', 'Assistant Manager', 'operator', [['assistant_manager', ['shd']]], { status: 'invited', inviteExpiresAt: addDays(today, -2), createdAt: at(-9) }],
     ['usr_viewer', 'Chris Lane', 'chris@marylebonegroup.example', 'Former Ops Analyst', 'operator', [['viewer', null]], { status: 'suspended', lastSeenAt: at(-60) }],
-    ['usr_ws_partner', 'Sam Okoro', 'sam.okoro@williamsstanley.example', 'Client Partner', 'ws', [['ws_partner', null]], { mfaEnrolled: true, lastSeenAt: at(-2) }],
-    ['usr_ws_ma', 'Leah Turner', 'leah.turner@williamsstanley.example', 'Management Accountant', 'ws', [['ws_accountant', null]], { mfaEnrolled: true, lastSeenAt: at(0) }],
-    ['usr_ws_payroll', 'Ravi Desai', 'ravi.desai@williamsstanley.example', 'Payroll Lead', 'ws', [['ws_payroll', null]], { mfaEnrolled: true, lastSeenAt: at(-1) }],
+    ['usr_ws_partner', 'Sam Okoro', `sam.okoro@${BRAND.demoFirmDomain}`, 'Client Partner', 'ws', [['ws_partner', null]], { mfaEnrolled: true, lastSeenAt: at(-2) }],
+    ['usr_ws_ma', 'Leah Turner', `leah.turner@${BRAND.demoFirmDomain}`, 'Management Accountant', 'ws', [['ws_accountant', null]], { mfaEnrolled: true, lastSeenAt: at(0) }],
+    ['usr_ws_payroll', 'Ravi Desai', `ravi.desai@${BRAND.demoFirmDomain}`, 'Payroll Lead', 'ws', [['ws_payroll', null]], { mfaEnrolled: true, lastSeenAt: at(-1) }],
     ['usr_auditor', 'Mark Ellis', 'mark.ellis@auditfirm.example', 'Audit Senior', 'external', [['external_auditor', null, { ends: addDays(today, 18) }]], { mfaEnrolled: true, lastSeenAt: at(-6) }],
   ];
 
@@ -50,7 +51,7 @@ export function seedUsers(today: string): { users: User[]; reviews: AccessReview
       siteIds,
       starts: addDays(today, -200),
       active: true,
-      grantedBy: id === DEMO_OWNER_ID ? 'Set-up' : audience === 'ws' ? 'Williams, Stanley & Co.' : 'Olivia Grant',
+      grantedBy: id === DEMO_OWNER_ID ? 'Set-up' : audience === 'ws' ? `${BRAND.firm}` : 'Olivia Grant',
       grantedAt: at(-200),
       ...more,
     })),

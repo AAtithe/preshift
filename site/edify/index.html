@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edify Rota | Rotas your team can live with. Labour your P&amp;L can stand.</title>
+    <meta
+      name="description"
+      content="Edify Rota builds each week from the forecast, shares the hard shifts fairly, protects rest, costs every shift on the same basis as payroll and checks it against UK employment rules as it is built. Part of Edify, run by WS Payroll and TeamPay."
+    />
+    <meta property="og:title" content="Edify Rota | One rota, in sync." />
+    <meta
+      property="og:description"
+      content="Forecast-led rotas, a staff app your team will use, wellbeing signals for managers and labour costed on the same basis as payroll. Part of Edify."
+    />
+    <meta name="theme-color" content="#0b1f36" />
+    <link rel="icon" href="img/edify-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" /></symbol>
+      <symbol id="tick" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="logo" href="#top" aria-label="Edify Rota home">
+          <img src="img/edify-logo.svg" alt="Edify" width="94" height="28" />
+          <span class="logo-tag">Rota</span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#product">Product</a></li>
+          <li><a href="#people">Your team</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#staff">Staff app</a></li>
+          <li><a href="#compliance">Compliance</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-ghost btn-sm" href="/app/">Log in</a>
+          <a class="btn btn-pink btn-sm nav-demo" href="https://edifysystems.io/talk-to-us#book">Talk to us <svg><use href="#arrow" /></svg></a>
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="kicker"><span class="dot" aria-hidden="true"></span>Edify Rota</p>
+            <h1>One rota,<br /><span class="pink">in sync.</span></h1>
+            <p class="hero-lede">
+              Rotas your team can live with. Labour your P&amp;L can stand. Edify Rota sizes every shift to the forecast,
+              shares the hard shifts fairly, protects rest and costs each one on the same basis as payroll, so the rota and
+              the numbers tell the same story.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-pink" href="https://edifysystems.io/talk-to-us#book">Talk to us <svg><use href="#arrow" /></svg></a>
+              <a class="btn btn-ghost" href="/demo">Try the live demo</a>
+              <a class="btn btn-ghost" href="/login#start">Start a free trial</a>
+            </div>
+            <p class="hero-note">Part of Edify. Run by WS Payroll and TeamPay. Rates set for 2026/27.</p>
+          </div>
+
+          <figure class="mock reveal" aria-label="Illustration of an Edify Rota week">
+            <div class="mock-bar">
+              <span class="mock-site">Marylebone</span>
+              <span class="mock-week">w/c 9 Nov</span>
+              <span class="mock-pill">Draft</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-days">
+                <div class="mock-day">
+                  <b>Fri</b>
+                  <div class="lane"><i style="--s: 6%; --w: 46%">Grace &middot; Server</i><i class="alt" style="--s: 52%; --w: 44%">Callum &middot; Bar</i></div>
+                  <div class="lane"><i style="--s: 18%; --w: 60%">Marco &middot; Chef</i></div>
+                  <div class="lane"><i class="alt" style="--s: 40%; --w: 56%">Freya &middot; Runner</i></div>
+                </div>
+                <div class="mock-day">
+                  <b>Sat</b>
+                  <div class="lane"><i style="--s: 2%; --w: 54%">Chloe &middot; Bar</i><i class="alt" style="--s: 60%; --w: 38%">Ben &middot; Bar</i></div>
+                  <div class="lane"><i style="--s: 14%; --w: 70%">Aisha &middot; Chef</i></div>
+                  <div class="lane"><i class="gap" style="--s: 58%; --w: 40%">Shift going</i></div>
+                </div>
+              </div>
+              <div class="mock-pnl">
+                <span class="mono">Labour to sales</span>
+                <strong>23.6%</strong>
+                <div class="meter"><span style="width: 62%"></span><em style="left: 70%"></em></div>
+                <span class="good">&pound;1,660 inside budget</span>
+                <dl>
+                  <div><dt>Forecast sales</dt><dd>38,121</dd></div>
+                  <div><dt>Wages</dt><dd>(7,138)</dd></div>
+                  <div><dt>Holiday, NI, pension</dt><dd>(1,876)</dd></div>
+                  <div class="total"><dt>Labour cost</dt><dd>(9,014)</dd></div>
+                </dl>
+              </div>
+            </div>
+            <figcaption class="scribble">costed like payroll, before payroll</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Strip -->
+      <div class="strip" aria-hidden="true">
+        <div class="strip-track">
+          <span>Rotas out a week ahead</span><span>Weekends shared fairly</span><span>11 hour rest protected</span><span>A safe way home</span><span>Swaps in the app</span><span>Tips paid on time</span><span>Team pulse</span><span>NLW &pound;12.71</span><span>Labour % live</span><span>Costed like payroll</span>
+          <span>Rotas out a week ahead</span><span>Weekends shared fairly</span><span>11 hour rest protected</span><span>A safe way home</span><span>Swaps in the app</span><span>Tips paid on time</span><span>Team pulse</span><span>NLW &pound;12.71</span><span>Labour % live</span><span>Costed like payroll</span>
+        </div>
+      </div>
+
+      <!-- Connected -->
+      <section id="connected">
+        <div class="wrap">
+          <p class="eyebrow">Your whole operation, connected</p>
+          <h2 class="h-section">The rota, <span class="pink">in the same system</span> as everything else.</h2>
+          <p class="lede">
+            Edify runs inventory, production and reporting from one set of numbers. Edify Rota adds the people: who works,
+            when, and what it costs. Sales drive the forecast, the forecast drives the rota, and labour lands in the same
+            reporting as food cost and margin.
+          </p>
+          <div class="suite">
+            <article class="suite-card reveal"><span class="mono">Inventory</span><p>Orders, invoices and stock, matched before they reach your accounts.</p></article>
+            <article class="suite-card reveal"><span class="mono">Production Planning</span><p>Forecasts, prep plans and batches, drafted from recent sales.</p></article>
+            <article class="suite-card on reveal"><span class="mono">Rota</span><p>Forecast-led rotas, clocking, holiday, HR and payroll hours. Labour costed in full.</p></article>
+            <article class="suite-card reveal"><span class="mono">Reporting</span><p>Food cost, labour, margins and multi-site performance, side by side.</p></article>
+            <article class="suite-card reveal"><span class="mono">Ask Edify</span><p>Ask in plain English. Changes come back drafted, for you to approve.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reality -->
+      <section class="tint" id="reality">
+        <div class="wrap">
+          <p class="eyebrow">Sound familiar?</p>
+          <h2 class="h-section">How the rota goes <span class="pink">today.</span></h2>
+          <p class="lede">If you run more than one site, this is the week, for your team and for your margin.</p>
+          <div class="grid-4">
+            <article class="card vignette reveal">
+              <div class="vignette-meta"><span class="mono">Friday 22:15</span><span class="pill">Rota late</span></div>
+              <h3>Next week's rota still isn't out.</h3>
+              <p>The team cannot plan childcare, study or a second job. The GM is building it on a laptop after close, from last week's spreadsheet.</p>
+            </article>
+            <article class="card vignette reveal">
+              <div class="vignette-meta"><span class="mono">Saturday 23:50</span><span class="pill">Same faces</span></div>
+              <h3>The same three closing. Fifth weekend running.</h3>
+              <p>Nobody planned it. The rota drifted onto the people who never say no, with a close then an open and no weekend off in a month.</p>
+            </article>
+            <article class="card vignette reveal">
+              <div class="vignette-meta"><span class="mono">Sunday 23:40</span><span class="pill">Rest</span></div>
+              <h3>A 17-year-old on a ten-hour close.</h3>
+              <p>Nobody meant to. The spreadsheet let it through, the same way it let through the 9 hour turnaround and the missed break.</p>
+            </article>
+            <article class="card vignette reveal">
+              <div class="vignette-meta"><span class="mono">Monday 09:10</span><span class="pill">Payroll lands</span></div>
+              <h3>Labour came in five points over. Again.</h3>
+              <p>The rota said 26%. Payroll says 31%. Holiday, employer NI and pension were never on the rota, so nobody can say where the five points went.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product -->
+      <section id="product">
+        <div class="wrap">
+          <p class="eyebrow">The product</p>
+          <h2 class="h-section">Fair to your team. <span class="pink">True to your P&amp;L.</span></h2>
+          <p class="lede">
+            Every shift shows the GM two things at once: what it does to the person working it, and what it does to the week's
+            labour. Rest, fairness and notice sit beside cost and target, so neither is traded away without anyone noticing.
+          </p>
+          <div class="grid-3">
+            <article class="card feature reveal">
+              <span class="num">01</span>
+              <h3>Enough people when it's busy. No padding when it's quiet.</h3>
+              <p>Each site's forecast comes from its own tills, weather, events, bookings and school holidays. Hourly demand becomes headcount per role.</p>
+              <ul class="ticks">
+                <li><svg><use href="#tick" /></svg>Busy shifts covered before they start</li>
+                <li><svg><use href="#tick" /></svg>Areas within a site: front, back, bakery</li>
+                <li><svg><use href="#tick" /></svg>Gaps nobody can fill flagged as a hiring signal</li>
+              </ul>
+            </article>
+            <article class="card feature reveal">
+              <span class="num">02</span>
+              <h3>Hard shifts shared. Rest protected. Lives planned.</h3>
+              <p>Weekends, closes and late finishes are tracked over four weeks so the same people do not carry them. Rest between shifts is checked across the week boundary.</p>
+              <ul class="ticks">
+                <li><svg><use href="#tick" /></svg>Fairness over four weeks, per person</li>
+                <li><svg><use href="#tick" /></svg>Availability and days off respected by the build</li>
+                <li><svg><use href="#tick" /></svg>Rotas out a week ahead</li>
+              </ul>
+            </article>
+            <article class="card feature reveal">
+              <span class="num">03</span>
+              <h3>The numbers your accountant will see.</h3>
+              <p>Gross pay, premiums, holiday, employer NI, pension and paid travel between sites, worked out on the whole week, on the same basis as payroll.</p>
+              <ul class="ticks">
+                <li><svg><use href="#tick" /></svg>Labour % live, by day and week</li>
+                <li><svg><use href="#tick" /></svg>The labour accrual into Xero before payroll runs</li>
+                <li><svg><use href="#tick" /></svg>Checked against payroll every pay run</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Your team -->
+      <section class="tint" id="people">
+        <div class="wrap">
+          <p class="eyebrow">Your team</p>
+          <h2 class="h-section">Rotas people can live with. <span class="pink">Managers who notice.</span></h2>
+          <p class="lede">
+            Hospitality is a people business. The rota decides when your team sleeps, sees their families and gets home safely.
+            Edify Rota gives GMs what they need to look after people, not just to count their hours.
+          </p>
+          <div class="grid-4 modules">
+            <article class="card module reveal"><span class="mono">Fairness</span><h3>The hard shifts, shared</h3><ul><li>Four weeks of weekends, closes and late finishes per person</li><li>Hours under contract shown</li><li>Each person's rota notes respected</li></ul></article>
+            <article class="card module reveal"><span class="mono">Rest</span><h3>Time to recover</h3><ul><li>11 hours between shifts, 12 for under 18s</li><li>A clear day off every week</li><li>Breaks recorded when taken, short ones flagged</li></ul></article>
+            <article class="card module reveal"><span class="mono">Notice and a say</span><h3>Lives planned ahead</h3><ul><li>Availability, days off and holiday asked for in the app</li><li>Swaps agreed between colleagues, then approved</li><li>Only people whose week changed are told</li></ul></article>
+            <article class="card module reveal"><span class="mono">Wellbeing</span><h3>Who needs a conversation</h3><ul><li>Long weeks, no weekend off, close then open</li><li>Hours cut sharply, flagged before it happens</li><li>A private chat asked for from the staff app</li></ul></article>
+            <article class="card module reveal"><span class="mono">Getting home</span><h3>A safe way home</h3><ul><li>Late finishes listed ahead of time</li><li>Under 18s after 22:00 always on the list</li><li>No work messages from 22:00 to 07:00</li></ul></article>
+            <article class="card module reveal"><span class="mono">Recognition</span><h3>Thanks that lands</h3><ul><li>Points awarded within a monthly budget</li><li>Anniversaries, birthdays and probation passed</li><li>Team pulse, shown from five answers</li></ul></article>
+            <article class="card module reveal"><span class="mono">A good start</span><h3>Onboarding done properly</h3><ul><li>One checklist from 60 days before day one</li><li>Written statement signed in the app</li><li>Training tracked to expiry</li></ul></article>
+            <article class="card module reveal"><span class="mono">Paid right</span><h3>Pay people can trust</h3><ul><li>Tips shared by the scheme, paid by the deadline</li><li>Short notice pay logged when a shift is cut late</li><li>Minimum wage checked by age on every shift</li></ul></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Staff app -->
+      <section id="staff">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">Staff app</p>
+            <h2 class="h-section">On their phone. <span class="pink">Not in a group chat.</span></h2>
+            <p class="lede">
+              Your team gets their rota, a say in when they work, and a voice, on their own phone. No app store, nothing to pay
+              per head, and every swap or request is checked by the same rules as the manager's rota.
+            </p>
+            <ul class="ticks big">
+              <li><svg><use href="#tick" /></svg>Clock in by phone, card, tag or a shared iPad at the door</li>
+              <li><svg><use href="#tick" /></svg>Swaps, holiday and availability in two taps</li>
+              <li><svg><use href="#tick" /></svg>Shifts going, offered to who can take them</li>
+              <li><svg><use href="#tick" /></svg>Messages by app, WhatsApp, text or email, their choice</li>
+            </ul>
+          </div>
+          <div class="phone reveal" aria-hidden="true">
+            <div class="phone-screen">
+              <span class="mono">Today &middot; Fri 6 Nov</span>
+              <div class="note on"><b>Bartender &middot; 17:00 to 00:00</b><span>On with Ben, Chloe. You close with Ben.</span></div>
+              <div class="note"><b>Rota published, w/c 9 Nov</b><span>Two shifts changed for you.</span></div>
+              <div class="note pinkline"><b>Shift going &middot; Sat 18:00 to 23:00</b><span>Server. Adds &pound;64 to your week before tax.</span></div>
+              <div class="phone-btn">Clock in</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="tint" id="how">
+        <div class="wrap">
+          <p class="eyebrow">How it works</p>
+          <h2 class="h-section">Forecast. Build. Run. <span class="pink">Close.</span></h2>
+          <p class="lede">A week of labour, start to finish, without a spreadsheet in sight.</p>
+          <div class="grid-4">
+            <article class="card step reveal"><span class="num">1</span><h3>Forecast</h3><p>Sales and covers by hour, per site, from eight weeks of tills, the UK trading calendar, weather, local events, bookings and school holidays.</p></article>
+            <article class="card step reveal"><span class="num">2</span><h3>Build</h3><p>One button drafts the week fairly, at the right cost, within the rules it checks. The GM adjusts with rest, fairness and cost in front of them.</p></article>
+            <article class="card step reveal"><span class="num">3</span><h3>Run</h3><p>Staff clock in on their phone and swap shifts in the app. The cut call reads the night as it trades, with what each early finish saves.</p></article>
+            <article class="card step reveal"><span class="num">4</span><h3>Close</h3><p>Lock the rota, approve time cards, pass hours to payroll by the cutoff. The accrual posts to Xero and the variance is reviewed every week.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- True cost -->
+      <section id="cost">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow">True cost</p>
+            <h2 class="h-section">Know what a shift <span class="pink">really costs.</span></h2>
+            <p class="lede">
+              Cuts made in a panic at month end land on the team. Move the sliders and see what a shift really adds once holiday,
+              employer NI and pension are counted.
+            </p>
+            <div class="calc-big">
+              <div><span class="mono">Rate times hours</span><strong id="r-naive">&pound;0</strong></div>
+              <div class="pinkbox"><span class="mono">What it really adds</span><strong id="r-marginal">&pound;0</strong></div>
+            </div>
+          </div>
+          <div class="card calc reveal">
+            <label><span class="mono">Hourly rate <output id="o-rate">&pound;12.71</output></span><input type="range" id="i-rate" min="8" max="20" step="0.01" value="12.71" /></label>
+            <label><span class="mono">Shift length (paid) <output id="o-hours">8h</output></span><input type="range" id="i-hours" min="2" max="12" step="0.5" value="8" /></label>
+            <label><span class="mono">Already rostered this week <output id="o-week">24h</output></span><input type="range" id="i-week" min="0" max="44" step="1" value="24" /></label>
+            <label><span class="mono">Contracted guaranteed hours <output id="o-contract">0h</output></span><input type="range" id="i-contract" min="0" max="40" step="1" value="0" /></label>
+            <label class="calc-switch"><input type="checkbox" id="i-pension" checked /> Enrolled in workplace pension</label>
+            <table class="calc-table">
+              <tbody>
+                <tr><td>Gross pay</td><td id="r-gross">&pound;0.00</td></tr>
+                <tr><td>Holiday accrual (12.07%)</td><td id="r-holiday">&pound;0.00</td></tr>
+                <tr><td>Employer NI (15% over &pound;96/wk)</td><td id="r-ni">&pound;0.00</td></tr>
+                <tr><td>Employer pension (3% of qualifying earnings)</td><td id="r-pension">&pound;0.00</td></tr>
+                <tr class="total"><td>Marginal cost of this shift</td><td id="r-total">&pound;0.00</td></tr>
+              </tbody>
+            </table>
+            <p class="calc-verdict" id="r-verdict"></p>
+            <p class="fineprint">Illustrative. 2026/27 rates, single employment, weekly pay period, no premiums. The product uses the same rules.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compliance -->
+      <section class="tint" id="compliance">
+        <div class="wrap">
+          <p class="eyebrow">Compliance</p>
+          <h2 class="h-section">Checked as it is built. <span class="pink">Not after the fact.</span></h2>
+          <p class="lede">
+            Employment law exists to protect your team. Every shift is checked as it is built, dragged, swapped or claimed, by
+            the GM, the staff app, the AI or the API. Blocking issues stop the rota being published until they are fixed or,
+            where the law allows an exception, a manager records the reason. The checks support your judgement as the
+            employer; they do not replace it.
+          </p>
+          <ul class="checks">
+            <li><span class="mono">WTR</span><div><b>Breaks and daily rest</b><span>20 minute break over six hours, 11 hours between shifts across week boundaries. Real exceptions are overridden with a written reason.</span></div></li>
+            <li><span class="mono">WTR</span><div><b>Weekly rest and the 48 hour average</b><span>A clear day off, and a warning before a week takes someone's rolling 17 week average over 48 hours without an opt-out.</span></div></li>
+            <li><span class="mono">Young workers</span><div><b>Under 18s</b><span>8 hours a day, 40 a week, 12 hours rest, never between midnight and 04:00.</span></div></li>
+            <li><span class="mono">NMW / NLW</span><div><b>Minimum wage by age</b><span>Every rate checked against the band for the person's age on the shift date, and pay tested on clocked hours.</span></div></li>
+            <li><span class="mono">Right to work</span><div><b>Right to work</b><span>Nobody without a right to work check on file, or whose permission has expired, can be rostered.</span></div></li>
+            <li><span class="mono">Tips Act</span><div><b>Tronc and tips</b><span>Tips kept out of takings, shared by the scheme's rules, and the legal payout deadline tracked.</span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Ask -->
+      <section id="ai">
+        <div class="wrap">
+          <p class="eyebrow">So much to do? Already drafted.</p>
+          <h2 class="h-section">Ask in plain English. <span class="pink">Approve before it acts.</span></h2>
+          <p class="lede">
+            The assistant works inside Edify Rota through the same cost model, compliance checks and access rules as every screen.
+            Every draft faces the same checks as a manager's, it sees only what the manager's role allows, and nothing changes
+            without a manager's say-so.
+          </p>
+          <div class="grid-3">
+            <article class="card quote reveal"><h3>"Ben is off Saturday. Re-cover the bar without going over target."</h3><p>Drafts the week for one site, a company or the group: home team first, then sister sites. The GM sees labour % before and after, then applies it in one save.</p></article>
+            <article class="card quote reveal"><h3>"Please add a new starter, Sam Lee, on &pound;12.71."</h3><p>Answers questions about the rota, labour, the team and holiday from your own data. Every change comes back as a card to confirm.</p></article>
+            <article class="card quote reveal"><h3>Work the rota from Claude itself.</h3><p>Sign in once from claude.ai and read the week, cost and compliance, as you and only at your sites. Open API and webhooks for everything else.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Integrations -->
+      <section class="tint" id="integrations">
+        <div class="wrap">
+          <p class="eyebrow">Integrations</p>
+          <h2 class="h-section">Plugs into <span class="pink">what you run.</span></h2>
+          <ul class="integrations">
+            <li><b>TeamPay</b><span>Payroll per PAYE scheme, hours out, pay runs back</span></li>
+            <li><b>Xero</b><span>Labour accrual journals, one per company</span></li>
+            <li><b>Square</b><span>Hourly takings net of VAT and tips</span></li>
+            <li><b>Bookings</b><span>ResDiary, SevenRooms, OpenTable</span></li>
+            <li><b>Weather and events</b><span>Open-Meteo, iCal feeds, Ticketmaster</span></li>
+            <li><b>WhatsApp, text, email</b><span>Messages your team actually reads</span></li>
+            <li><b>Slack and Teams</b><span>A line and a link for each publish</span></li>
+            <li><b>Claude</b><span>The assistant and an MCP connector</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Who runs it -->
+      <section class="dark" id="who">
+        <div class="wrap split">
+          <div>
+            <p class="eyebrow light">Who runs it</p>
+            <h2 class="h-section">Built into Edify. <span class="pink">Run by payroll people.</span></h2>
+          </div>
+          <div class="who-copy">
+            <p>
+              Edify Rota is part of the Edify platform. It is run day to day by WS Payroll, with payroll through TeamPay, so
+              the hours your team works reach the pay run on the same rules the rota was costed on.
+            </p>
+            <p>The result: a labour number ops and finance both trust, every week, not just at month end.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing">
+        <div class="wrap">
+          <p class="eyebrow">Pricing</p>
+          <h2 class="h-section">Per site. <span class="pink">Never per head.</span></h2>
+          <p class="lede">
+            Everything is included at every site. Hire for the summer without the bill going up. 14 days free, no card. Prices
+            exclude VAT.
+          </p>
+          <div class="split pricing">
+            <div class="card calc reveal">
+              <label><span class="mono">Sites <output id="o-sites">1 site</output></span><input type="range" id="i-sites" min="1" max="21" step="1" value="1" /></label>
+              <label class="calc-switch"><input type="checkbox" id="i-yearly" /> Pay yearly, two months free</label>
+              <table class="calc-table" aria-label="Price per site">
+                <tbody>
+                  <tr><td>Sites 1 to 5</td><td><span id="p-band-1">&pound;119</span> per site a month</td></tr>
+                  <tr><td>Sites 6 to 20</td><td><span id="p-band-2">&pound;99</span> per site a month</td></tr>
+                  <tr><td>More than 20 sites</td><td>Group plan</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card calc reveal">
+              <div id="price-self">
+                <p class="price-head"><strong id="q-per-site">&pound;119</strong> <span>per site a month</span></p>
+                <table class="calc-table">
+                  <tbody id="q-lines"></tbody>
+                  <tbody>
+                    <tr><td id="q-period-label">Total a month</td><td id="q-net">&pound;119</td></tr>
+                    <tr><td>VAT at 20%</td><td id="q-vat">&pound;23.80</td></tr>
+                    <tr class="total"><td id="q-total-label">Total a month with VAT</td><td id="q-gross">&pound;142.80</td></tr>
+                  </tbody>
+                </table>
+                <p class="calc-verdict" id="q-payback"></p>
+                <a class="btn btn-pink" href="/login#start">Start a 14 day free trial <svg><use href="#arrow" /></svg></a>
+              </div>
+              <div id="price-group" hidden>
+                <p class="calc-verdict">A group your size wants a contract, a single invoice across companies and onboarding run with you. We agree a per site rate below our published one.</p>
+                <a class="btn btn-pink" href="https://edifysystems.io/talk-to-us#book">Talk to us <svg><use href="#arrow" /></svg></a>
+              </div>
+            </div>
+          </div>
+          <p class="fineprint">
+            Payroll runs through WS Payroll and TeamPay, under its own agreement. The AI features use your own Claude API key,
+            with spending limits you set, and can be switched off.
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="tint" id="faq">
+        <div class="wrap faq">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2 class="h-section">The <span class="pink">sensible</span> questions.</h2>
+          </div>
+          <div>
+            <details>
+              <summary>Is this a cost-cutting tool?</summary>
+              <p>No. It is a tool for running labour well, which sometimes means adding hours. The build covers busy shifts before they start, flags gaps you cannot fill as a hiring signal, shares weekends and closes fairly, and warns before next week cuts someone's hours sharply.</p>
+            </details>
+            <details>
+              <summary>How does it fit with the rest of Edify?</summary>
+              <p>Edify Rota is the rota and labour part of Edify. Your sales drive its forecast, and labour sits beside food cost and margin in your reporting, so every site is read on one set of numbers.</p>
+            </details>
+            <details>
+              <summary>Who runs payroll?</summary>
+              <p>WS Payroll runs payroll through TeamPay, one employer per PAYE scheme, with starters, leavers and approved hours synced and each pay run checked back against the accrual.</p>
+            </details>
+            <details>
+              <summary>Do my staff need to download an app?</summary>
+              <p>No. They open an invite link on their own phone, choose a password and add it to their home screen. Shared iPads at the door work as clocking kiosks.</p>
+            </details>
+            <details>
+              <summary>Can we switch parts off?</summary>
+              <p>Yes. An owner switches sections on and off from the Features screen. Nothing is deleted, and switching a feature back on restores it as it was.</p>
+            </details>
+            <details>
+              <summary>Is the AI safe to let near the rota?</summary>
+              <p>It works through the same compliance checks, cost model and access rules as a manager, so its drafts face the same checks and it cannot see personnel data it should not. Every change is shown for a person to confirm first.</p>
+            </details>
+            <details>
+              <summary>Who keeps the statutory rates and new law up to date?</summary>
+              <p>We do. Minimum wage bands, employer NI, the pension band and holiday accrual are held in one place, set for 2026/27 and re-checked before every new tax year. Whoever runs your payroll remains responsible for what is paid.</p>
+            </details>
+            <details>
+              <summary>What happens when the free trial ends?</summary>
+              <p>Subscribe at any point in the trial and you are not charged until it ends. If you do not, changes pause and everything stays readable.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact" id="contact">
+        <div class="wrap">
+          <h2>Your best site shouldn't be a one-off. <span class="pink">Let's make every rota run like it.</span></h2>
+          <p>Half an hour with us. Bring last month's rota and payroll, and we will show you where the points went.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-pink" href="https://edifysystems.io/talk-to-us#book">Talk to us <svg><use href="#arrow" /></svg></a>
+            <a class="btn btn-light" href="/demo">Try the live demo</a>
+            <a class="btn btn-light" href="/walkthrough">Take the walkthrough</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <img class="foot-logo" src="img/edify-logo-light.svg" alt="Edify" width="107" height="32" />
+            <p>One operation, in sync. Edify Rota is the rota and labour part of Edify, run by WS Payroll and TeamPay.</p>
+            <span class="mono">hello@edifysystems.io</span>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#product">Rota</a></li>
+              <li><a href="#people">Your team</a></li>
+              <li><a href="#staff">Staff app</a></li>
+              <li><a href="#cost">True cost</a></li>
+              <li><a href="#compliance">Compliance</a></li>
+              <li><a href="#ai">Ask in plain English</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Edify</h4>
+            <ul>
+              <li><a href="https://edifysystems.io/">edifysystems.io</a></li>
+              <li><a href="#connected">The platform</a></li>
+              <li><a href="#who">Who runs it</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Get started</h4>
+            <ul>
+              <li><a href="https://edifysystems.io/talk-to-us#book">Talk to us</a></li>
+              <li><a href="/demo">Try the live demo</a></li>
+              <li><a href="/walkthrough">Take the walkthrough</a></li>
+              <li><a href="/login#start">Start a free trial</a></li>
+              <li><a href="/docs">API docs</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-base">
+          <span>Edify Rota is provided by Edify Software Limited, trading as Edify Systems, registered in England and Wales, company number 13107360. Registered office: 3rd Floor The Coade, 98 Vauxhall Walk, London SE11 5EL. Run by WS Payroll (TeamPay Payroll Limited, company number 17197586), with payroll through TeamPay.</span>
+          <nav aria-label="Legal">
+            <a href="/privacy">Privacy</a><a href="/cookies">Cookies</a><a href="/dpa">DPA</a><a href="/subprocessors">Sub-processors</a><a href="/terms">Terms</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

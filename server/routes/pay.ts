@@ -15,6 +15,7 @@ import { emailSetting, linkFor, parseEmailSettings, payApprovalEmail, sendMail }
 import { idParam, isoDate } from '../schemas';
 import { audit, type OrgData, type Store } from '../store';
 import { allowPay, PAYROLL_FIELDS, queueUpsert } from './employees';
+import { BRAND } from '../../src/brand';
 
 // Pay changes need two people: one who sets pay proposes, finance approves (pay.approve). The rate in
 // force stays until then, so the rota, the accrual and payroll never run on a number nobody checked.
@@ -101,11 +102,11 @@ export function applyDuePayChanges(org: OrgData, today: string): number {
     if (!e) continue;
     if (!sameTerms(payTermsOf(e), c.before)) {
       Object.assign(c, { status: 'superseded', note: `${e.name}'s pay changed before this took effect on ${c.effectiveFrom}, so it was not applied. Propose it again from the pay in force.` });
-      audit(org, 'Preshift Rota', 'pay.change_withdrawn', { id: c.id, employeeId: e.id });
+      audit(org, `${BRAND.product}`, 'pay.change_withdrawn', { id: c.id, employeeId: e.id });
       continue;
     }
-    applyTerms(org, 'Preshift Rota', c, e, today);
-    audit(org, 'Preshift Rota', 'pay.change_applied', { id: c.id, employeeId: e.id });
+    applyTerms(org, `${BRAND.product}`, c, e, today);
+    audit(org, `${BRAND.product}`, 'pay.change_applied', { id: c.id, employeeId: e.id });
     applied++;
   }
   return applied;
@@ -133,7 +134,7 @@ export async function remindApprovers(store: Store, org: OrgData, today: string)
       if ((await sendMail(settings, payApprovalEmail(u.email, u.name, digest, linkFor(settings, '/app/?view=pay'), escalated))) !== null) sent++;
     }
   }
-  audit(org, 'Preshift Rota', 'pay.reminder_sent', { waiting: digest.waiting, overdue: digest.overdue, people: sent, escalated: digest.escalate });
+  audit(org, `${BRAND.product}`, 'pay.reminder_sent', { waiting: digest.waiting, overdue: digest.overdue, people: sent, escalated: digest.escalate });
   return { sent, escalated: digest.escalate };
 }
 

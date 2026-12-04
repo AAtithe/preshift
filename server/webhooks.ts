@@ -2,6 +2,7 @@ import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import { HttpError } from './context';
 import type { OrgData, Store } from './store';
+import { BRAND } from '../src/brand';
 
 /**
  * Outbound webhooks: a partner system (EPOS, BI, an in-house tool) registers an https address
@@ -219,7 +220,7 @@ async function send(endpoint: WebhookEndpoint, d: WebhookDelivery, fetcher: Fetc
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'user-agent': 'Preshift Rota-Webhooks/1',
+        'user-agent': `${BRAND.product}-Webhooks/1`,
         'preshift-event-id': d.event.id,
         'preshift-event-type': d.event.type,
         'preshift-signature': signWebhook(endpoint.secret, body),

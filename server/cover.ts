@@ -15,6 +15,7 @@ import { managerLink, notifyTeam, outboundFor } from './messaging';
 import { notify, syncTold } from './notify';
 import { addRequest, openShiftsOf, requestsOf } from './routes/requests';
 import { audit, type OrgData } from './store';
+import { BRAND } from '../src/brand';
 
 export const labelOf = (org: OrgData, o: Pick<OpenShift, 'siteId' | 'roleId' | 'date' | 'startMinute' | 'endMinute'>) => {
   const names = namesOf(org.state);
@@ -149,7 +150,7 @@ export function takeOpenShift(org: OrgData, o: OpenShift, employee: Employee, vi
   if (status !== 'open') return { kind: 'refused', open: o, employee, reason: status === 'filled' ? 'Someone else has already taken it.' : status === 'expired' ? 'The shift has started.' : 'It is no longer needed.' };
   if (!wasAsked(o, employee.id)) return { kind: 'refused', open: o, employee, reason: 'This shift was not offered to you.' };
   if (requestsOf(org).some((r) => r.openShiftId === o.id && r.employeeId === employee.id && openClaim(r))) return { kind: 'refused', open: o, employee, reason: 'You have already asked for this shift.' };
-  const held = heldProblem(org, o, 'Preshift Rota', now);
+  const held = heldProblem(org, o, `${BRAND.product}`, now);
   if (held) return { kind: 'refused', open: o, employee, reason: held };
   const problem = mayTake(org.state, employee.id, slotOf(o));
   if (problem) return refuse(problem);
@@ -159,7 +160,7 @@ export function takeOpenShift(org: OrgData, o: OpenShift, employee: Employee, vi
   if (o.fill === 'first_yes') return { kind: 'filled', open: o, employee, shift: fillOpenShift(org, o, employee, `${employee.name} (took it)`, now) };
   const request = addRequest(org, { kind: 'open_shift', employeeId: employee.id, siteId: o.siteId, openShiftId: o.id }, londonParts(now).date);
   if (autoApproval(org, o, employee)) {
-    const by = 'Preshift Rota, automatically';
+    const by = `${BRAND.product}, automatically`;
     const shift = fillOpenShift(org, o, employee, by, now);
     o.autoApproved = true;
     Object.assign(request, { status: 'approved', decidedBy: by, decidedAt: now.toISOString(), decisionNote: 'Inside the rules and the labour budget, so approved straight away.' });
@@ -228,7 +229,7 @@ export function askDueRounds(org: OrgData, now: Date): number {
   for (const o of openShiftsOf(org)) {
     const claimed = new Set(requestsOf(org).filter((r) => r.openShiftId === o.id && openClaim(r)).map((r) => r.employeeId));
     const why = roundDue(o, now.toISOString(), london, claimed);
-    if (why) asked += askNextRound(org, o, 'Preshift Rota (next round)', now, why === 'closing');
+    if (why) asked += askNextRound(org, o, `${BRAND.product} (next round)`, now, why === 'closing');
   }
   return asked;
 }

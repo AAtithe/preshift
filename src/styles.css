@@ -1,4 +1,4 @@
-/* Preshift Rota in Williams, Stanley & Co. colours: WS navy on white, washed with a pale blue
+/* The default brand's colours (src/brand.ts): navy on white, washed with a pale blue
    gradient, ruled like management accounts. Colour beyond the navy is reserved for money and
    the law: teal inside budget, coral over budget or blocked, gold to review. Departments are
    told apart by position and label, never by colour. Status hues are checked for colour-blind
@@ -89,6 +89,48 @@
   --shadow: 0 0 0 1px rgb(255 255 255 / 0.02); --shadow-lg: 0 20px 50px -18px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
+
+/* Edify Rota (BRAND=edify, src/brand.ts): Edify navy and cream, set in Poppins, with Edify pink
+   kept for the brand itself (the top bar's rule, the mark, the current tab), never for money or
+   the law: those keep their own colours, so pink is never read as over budget. */
+:root[data-brand='edify'] {
+  --ws-navy: #0b1f36; --ws-navy-mid: #001c35; --ws-slate: #f7e6d5; --ws-tint: #faf2e6;
+  --brand-pink: #f6005c;
+  --paper-2: #f6eee2; --ink: #0b1f36; --ink-2: #3a4b60; --body-ink: #1b2533; --muted: #5f6b7a; --faint: #aaa194;
+  --rule: #ece2d3; --rule-strong: #dccdb8; --surface-2: #fcf8f2;
+  --page-wash: linear-gradient(180deg, #faf2e6 0%, #fcf7f0 240px, #fffdfa 560px, #ffffff 900px);
+  --mast-glow: radial-gradient(900px 320px at 85% -60px, rgb(246 0 92 / 0.10), transparent 70%);
+  --accent-hover: #001c35;
+  --c-gross: #0b1f36; --c-holiday: #3a5a80; --c-ni: #7ac1d2; --c-pension: #e9d9c3;
+  --shadow: 0 1px 2px rgb(11 31 54 / 0.05), 0 6px 18px -10px rgb(11 31 54 / 0.2);
+  --shadow-lg: 0 20px 50px -18px rgb(11 31 54 / 0.45);
+  --radius: 8px; --radius-sm: 8px;
+  --serif: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-brand='edify']:not([data-theme='light']) {
+    --paper: #07162a; --paper-2: #10243c; --card: #0b1f36; --ink: #faf2e6; --ink-2: #d9ccb9; --body-ink: #faf2e6;
+    --muted: #a39a8d; --faint: #5b6675; --rule: #1b3048; --rule-strong: #2b4360; --surface-2: #0e2239;
+    --page-wash: linear-gradient(180deg, #0b1f36 0%, #091a2f 260px, #07162a 640px);
+    --mast-glow: radial-gradient(900px 320px at 85% -60px, rgb(246 0 92 / 0.14), transparent 70%);
+    --accent-hover: #ffffff; --accent-text: #07162a;
+    --c-gross: #faf2e6; --c-holiday: #7ac1d2; --c-ni: #3a5a80; --c-pension: #2b4360;
+  }
+}
+:root[data-brand='edify'][data-theme='dark'] {
+  --paper: #07162a; --paper-2: #10243c; --card: #0b1f36; --ink: #faf2e6; --ink-2: #d9ccb9; --body-ink: #faf2e6;
+  --muted: #a39a8d; --faint: #5b6675; --rule: #1b3048; --rule-strong: #2b4360; --surface-2: #0e2239;
+  --page-wash: linear-gradient(180deg, #0b1f36 0%, #091a2f 260px, #07162a 640px);
+  --mast-glow: radial-gradient(900px 320px at 85% -60px, rgb(246 0 92 / 0.14), transparent 70%);
+  --accent-hover: #ffffff; --accent-text: #07162a;
+  --c-gross: #faf2e6; --c-holiday: #7ac1d2; --c-ni: #3a5a80; --c-pension: #2b4360;
+}
+:root[data-brand='edify'] .topbar { box-shadow: inset 0 -3px 0 var(--brand-pink); }
+:root[data-brand='edify'] .wordmark { font-weight: 700; letter-spacing: -0.02em; }
+
+/* The brand's square mark beside the name, in the staff app and on the kiosk. */
+.brand-mark { display: block; width: 36px; height: 36px; flex: none; border-radius: 8px; }
 
 /* Base */
 * { box-sizing: border-box; }
@@ -630,7 +672,7 @@ button.tl-cell.short:hover:not(:disabled) { filter: brightness(0.88); box-shadow
 .recharge { margin-bottom: 16px; } .recharge .panel-head { padding-bottom: 12px; }
 
 /* Main workspace from the multi-site build: management bar, group, people, holiday, payroll,
-   clock-in, settings and assistant views, set in the WS palette. */
+   clock-in, settings and assistant views, set in the brand palette. */
 button.link, a.link { background: none; border: none; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; color: var(--muted); }
 a.link { color: var(--muted); }
 .workspace { display: flex; flex-direction: column; min-height: 100vh; }

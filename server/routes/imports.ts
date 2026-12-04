@@ -7,6 +7,7 @@ import { HttpError, notFound, orgOf, type AppContext } from '../context';
 import { actorName, guard } from '../guard';
 import { idParam, isoDate } from '../schemas';
 import { audit, type OrgData } from '../store';
+import { BRAND } from '../../src/brand';
 
 // Moving across from another system (Set-up, Import): what each upload did, so it can be undone, and
 // the two things an import needs that the rest of Preshift Rota deliberately does not offer.
@@ -204,8 +205,8 @@ export function importRoutes(app: FastifyInstance, ctx: AppContext) {
         if (!org.state.sites.some((s) => s.id === body.siteId)) return no(`No site ${body.siteId}`);
         if (!org.state.roles.some((r) => r.id === body.roleId)) return no(`No role ${body.roleId}`);
         // History only: hours from today on are clocked on Preshift Rota, and paid from it.
-        if (body.date >= now) return no('Hours from today on are clocked on Preshift Rota, not imported.');
-        if (body.date < addDays(now, -400)) return no('More than a year back is not needed for any average Preshift Rota works out.');
+        if (body.date >= now) return no(`Hours from today on are clocked on ${BRAND.product}, not imported.`);
+        if (body.date < addDays(now, -400)) return no(`More than a year back is not needed for any average ${BRAND.product} works out.`);
         if ((body.clockOut ?? 0) <= body.clockIn) return no('Clock out must be after clock in.');
         const key = `${body.employeeId}|${body.date}|${body.clockIn}`;
         if (held.has(key)) return void skipped++;
@@ -230,7 +231,7 @@ export function importRoutes(app: FastifyInstance, ctx: AppContext) {
 
   app.delete<{ Params: { id: string } }>(
     '/v1/import/hours/:id',
-    { ...write, schema: { tags, description: 'Removes hours brought in from the previous system. Hours clocked on Preshift Rota are never removed this way.', params: idParam } },
+    { ...write, schema: { tags, description: `Removes hours brought in from the previous system. Hours clocked on ${BRAND.product} are never removed this way.`, params: idParam } },
     async (req, reply) => {
       const org = orgOf(req);
       const g = importer(req, org);

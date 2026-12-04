@@ -1,5 +1,6 @@
 import type { Employee, RotaState, TimeEntry } from './types';
 import { addDays, parseISODate, taxYearOf, toISODate } from './time';
+import { BRAND } from '../brand';
 
 /**
  * UK GDPR and the Data Protection Act 2018, applied to what Preshift Rota actually holds about staff.
@@ -466,7 +467,7 @@ export function processingRegister(
       lawfulBasis: 'Legitimate interests (6(1)(f))',
       categories: 'Names, roles, pay rate, age, availability, leave and hours for one site and week',
       recipients: flags.assistant ? 'Anthropic (Claude API)' : 'Not in use',
-      retention: 'Not kept by Preshift Rota. Check Anthropic’s API retention terms in the data processing addendum',
+      retention: `Not kept by ${BRAND.product}. Check Anthropic’s API retention terms in the data processing addendum`,
       held: flags.assistant ? live.length : 0,
     },
     {
@@ -517,10 +518,10 @@ export function processingRegister(
     },
     {
       activity: 'Support tickets',
-      purpose: 'Answering questions and fixing problems reported to Williams, Stanley & Co.',
+      purpose: `Answering questions and fixing problems reported to ${BRAND.firm}`,
       lawfulBasis: 'Contract (6(1)(b))',
       categories: 'Name of the manager who raised it, what they wrote, the screen, site and week it was raised from, replies',
-      recipients: "The client's WS client partner (notified by email through Resend)",
+      recipients: `The client's ${BRAND.firmShort} client partner (notified by email through Resend)`,
       retention: 'Two years after the ticket is closed, then deleted',
       held: supportTickets,
     },
@@ -586,7 +587,7 @@ export function processingRegister(
     {
       name: 'Vercel and Neon',
       role: 'Hosting and database',
-      data: 'Everything Preshift Rota holds',
+      data: `Everything ${BRAND.product} holds`,
       location: 'United Kingdom (London)',
       safeguard: 'Article 28 contract; data stored in the UK. UK addendum or IDTA for any support access from the US',
       active: true,

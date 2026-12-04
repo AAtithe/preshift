@@ -13,6 +13,7 @@ import { isSandbox } from '../sandbox';
 import { isoDate } from '../schemas';
 import { accountingOf, audit, type OrgData } from '../store';
 import { labourBasis } from './payroll';
+import { BRAND } from '../../src/brand';
 
 /** Xero's tokens for the organisation, kept with the other secrets and never returned. */
 export const xeroTokensSetting = (orgId: string) => `xero_tokens:${orgId}`;
@@ -151,7 +152,7 @@ export function accountingRoutes(app: FastifyInstance, ctx: AppContext, opts: Op
       }
       // A demo visitor's books are fictional and must never reach a real ledger.
       if (isSandbox(org.orgId)) throw new HttpError(403, 'demo', 'The demo connects to the simulated ledger only.');
-      if (!auth) throw new HttpError(409, 'xero_not_configured', 'Xero is not set up on this server. Its app credentials are added by whoever runs Preshift Rota.');
+      if (!auth) throw new HttpError(409, 'xero_not_configured', `Xero is not set up on this server. Its app credentials are added by whoever runs ${BRAND.product}.`);
       const state = randomBytes(24).toString('base64url');
       const expires = ctx.now().getTime() + STATE_MINUTES * 60_000;
       await ctx.store.setSetting(xeroStateSetting(state), JSON.stringify({ orgId: org.orgId, email: req.principal.email, expires }));

@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   featureOrder,
@@ -218,8 +219,8 @@ function Raise({ context, onOpen, act, desk }: { context: TicketContext; onOpen:
           </button>
           <span className="muted small">
             {desk.length
-              ? `Goes to ${desk.join(' and ')}, your Williams, Stanley & Co. client partner.`
-              : 'No Williams, Stanley & Co. client partner is set for you yet, so it is logged here until one is.'}
+              ? `Goes to ${desk.join(' and ')}, your ${BRAND.firm} client partner.`
+              : `No ${BRAND.firm} client partner is set for you yet, so it is logged here until one is.`}
           </span>
         </div>
       </form>
@@ -345,7 +346,7 @@ function Thread({ ticket, act }: { ticket: Ticket; act: Act }) {
     <div className="thread">
       {ticket.comments.map((c, i) => (
         <div key={i} className={`thread-item ${c.fromSupport ? 'from-support' : ''}`}>
-          <div className="muted small">{c.fromSupport ? `${c.author}, WS client partner` : c.author}, {when(c.at)}</div>
+          <div className="muted small">{c.fromSupport ? `${c.author}, ${BRAND.firmShort} client partner` : c.author}, {when(c.at)}</div>
           <div className="small">{c.body}</div>
         </div>
       ))}
@@ -370,7 +371,7 @@ function Library({ onOpen }: { onOpen: (tab: string) => void }) {
   return (
     <section className="settings-card">
       <h2>Help library</h2>
-      <p className="muted small">The questions operators ask most, and where in Preshift Rota each one is fixed.</p>
+      <p className="muted small">The questions operators ask most, and where in {BRAND.product} each one is fixed.</p>
       <div className="settings-form">
         <label>
           Search

@@ -1,5 +1,11 @@
-// Builds the Vercel deployment with the Build Output API (.vercel/output):
-//   /         marketing site (site/)
+// Builds the Vercel deployment with the Build Output API (.vercel/output), for the brand BRAND names
+// (src/brand.ts). Unset, it builds Preshift Rota from site/. BRAND=edify builds Edify Rota: the
+// marketing site, sign-in, demo and legal pages come from site/edify/, and vite.config.ts passes the
+// brand to the app, staff app and kiosk builds. Deploy Edify Rota as its own Vercel project on the
+// same repository with the environment variable BRAND=edify set for Build and Runtime (the API
+// reads it at runtime for emails and pages), and its own domain, database and secrets.
+//
+//   /         marketing site (site/, or site/<brand>/)
 //   /walkthrough   the narrated product walkthrough video (site/walkthrough.html, site/video/)
 //   /v1, /docs, /health   Preshift Rota API as one bundled Node function, which also serves:
 //   /mcp                  the MCP connector for Claude and other MCP clients (server/mcp.ts)
@@ -19,6 +25,10 @@ import { build as esbuild } from 'esbuild';
 import { build as viteBuild } from 'vite';
 
 const out = '.vercel/output';
+// The brand's site folder, as siteDir() in src/brand.ts works it out.
+const brand = (process.env.BRAND ?? '').trim().toLowerCase() === 'edify' ? 'edify' : 'preshift';
+const site = brand === 'preshift' ? 'site' : `site/${brand}`;
+process.env.BRAND = brand;
 const fn = `${out}/functions/api.func`;
 const require = createRequire(import.meta.url);
 
@@ -43,13 +53,15 @@ await viteBuild({
   logLevel: 'warn',
 });
 await mkdir(fn, { recursive: true });
-await cp('site/login.html', `${fn}/login.html`);
-await cp('site/demo.html', `${fn}/demo.html`);
+await cp(`${site}/login.html`, `${fn}/login.html`);
+await cp(`${site}/demo.html`, `${fn}/demo.html`);
 
 // The legal pages are generated from legal/*.md by npm run legal (src/engine/legal.ts lists them).
 const legalPages = ['terms', 'privacy', 'dpa', 'staff-terms', 'cookies', 'subprocessors'];
-for (const f of ['index.html', 'walkthrough.html', 'styles.css', 'main.js', 'img', 'video', ...legalPages.map((p) => `${p}.html`)]) {
-  await cp(`site/${f}`, `${out}/static/${f}`, { recursive: true });
+// The narrated video belongs to the default brand; Edify's walkthrough is a written tour.
+const media = brand === 'preshift' ? ['img', 'video'] : ['img'];
+for (const f of ['index.html', 'walkthrough.html', 'styles.css', 'main.js', ...media, ...legalPages.map((p) => `${p}.html`)]) {
+  await cp(`${site}/${f}`, `${out}/static/${f}`, { recursive: true });
 }
 
 // Each function is one CommonJS file exporting the (req, res) handler itself.
@@ -71,7 +83,8 @@ async function nodeFunction(dir, entry, extra = {}) {
 }
 
 // The assistant's calls to Claude can run for minutes, so the function gets the full allowance.
-await nodeFunction(fn, { entryPoints: ['server/vercel.ts'] }, { maxDuration: 300 });
+// The brand is written into the API bundle too, so it carries only this brand's words (src/brand.ts).
+await nodeFunction(fn, { entryPoints: ['server/vercel.ts'], define: { __BRAND__: JSON.stringify(brand) }, minifySyntax: true }, { maxDuration: 300 });
 // Swagger UI reads its assets from disk at runtime.
 const swaggerUi = path.dirname(require.resolve('@fastify/swagger-ui/package.json'));
 await cp(path.join(swaggerUi, 'static'), `${fn}/static`, { recursive: true });
@@ -112,4 +125,4 @@ await writeFile(
   ),
 );
 
-console.log(`Built ${out}`);
+console.log(`Built ${out} for ${brand}`);

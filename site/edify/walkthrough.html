@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edify Rota walkthrough</title>
+    <meta name="description" content="A guided tour of Edify Rota, step by step, on the live demo's sample group of three London sites." />
+    <meta name="theme-color" content="#0b1f36" />
+    <link rel="icon" href="/img/edify-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" />
+    <style>
+      :root {
+        --bg: #faf2e6; --surface: #ffffff; --border: #eadfcf; --text: #0b1f36; --muted: #56647a; --pink: #f6005c; --pink-soft: #ffe3ee;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #07162a; --surface: #0b1f36; --border: #1b3048; --text: #faf2e6; --muted: #a39a8d; --pink: #ff4d8b; --pink-soft: #3a1426; }
+        .logo.light { display: block; } .logo.dark { display: none; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      .wrap { width: min(980px, 100%); margin: 0 auto; padding: 24px 16px 56px; }
+      header { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 36px; }
+      .brand { display: flex; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
+      .logo { height: 28px; width: auto; display: block; }
+      .logo.light { display: none; }
+      .brand span { font-weight: 600; padding-left: 12px; border-left: 1px solid var(--border); }
+      .button { display: inline-block; font: inherit; font-weight: 600; padding: 11px 20px; border-radius: 999px; background: var(--pink); color: #fff; text-decoration: none; }
+      h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.08; margin: 0 0 12px; letter-spacing: -0.03em; }
+      .lede { color: var(--muted); margin: 0 0 32px; max-width: 720px; font-size: 18px; }
+      ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
+      li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+      li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pink-soft); color: var(--pink); font-weight: 700; }
+      h2 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.01em; }
+      li p { margin: 0; color: var(--muted); font-size: 15px; }
+      .foot { color: var(--muted); font-size: 13px; margin-top: 28px; }
+      .foot a { color: inherit; }
+      @media (max-width: 600px) { li { grid-template-columns: 1fr; gap: 10px; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/">
+          <img class="logo dark" src="/img/edify-logo.svg" alt="Edify" width="94" height="28" />
+          <img class="logo light" src="/img/edify-logo-light.svg" alt="Edify" width="94" height="28" />
+          <span>Rota</span>
+        </a>
+        <a class="button" href="/demo">Try the live demo</a>
+      </header>
+      <h1>Edify Rota, one week at a time.</h1>
+      <p class="lede">A guided tour on the live demo's sample group: two companies, three London sites. Open the demo beside this page and follow along.</p>
+      <ol>
+        <li><div><h2>Sites: the group at a glance</h2><p>Every site and company on one page: forecast sales, fully loaded labour and labour % against target.</p></div></li>
+        <li><div><h2>The rota and its decisions</h2><p>Each day's shifts laid over its sales curve, with hours short or over beneath and the rota P&amp;L beside it. Drag a shift and watch the numbers move.</p></div></li>
+        <li><div><h2>Build from forecast</h2><p>One button drafts the week from the forecast: busy shifts covered, quiet ones trimmed, fairness and rest in front of the GM.</p></div></li>
+        <li><div><h2>Shifts, fair hours and the law</h2><p>Open a shift to see what it really adds to the week, then try something the rules stop and read the reason.</p></div></li>
+        <li><div><h2>Staff requests and shifts going</h2><p>Swaps, holiday and availability from the staff app, and shifts offered to the people who can take them.</p></div></li>
+        <li><div><h2>Clock in and the cut call</h2><p>Clocked time against the rota, and early finishes offered on the facts as the night trades.</p></div></li>
+        <li><div><h2>Payroll through TeamPay</h2><p>Approve hours, send them to the TeamPay simulator and see the pay run come back against the accrual.</p></div></li>
+        <li><div><h2>Your team: HR, wellbeing and onboarding</h2><p>Who needs a conversation this week, the personnel file, and a checklist from 60 days before day one.</p></div></li>
+        <li><div><h2>Finance: cost, close and cash</h2><p>The labour accrual for each company, labour cash for the next 13 weeks, and reports by site and role.</p></div></li>
+        <li><div><h2>The staff app</h2><p>The same week, on a phone: shifts, swaps, messages and clocking in.</p></div></li>
+      </ol>
+      <p class="foot">Everything here runs on the public demo at <a href="/demo">/demo</a>. AI features are switched off in the public demo and run live on customer accounts. <a href="/">Back to Edify Rota</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/privacy">Privacy</a></p>
+    </div>
+  </body>
+</html>

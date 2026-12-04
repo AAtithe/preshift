@@ -1,3 +1,4 @@
+import { BRAND } from '../../brand';
 import { useMemo, useState } from 'react';
 import {
   AUDIENCE_LABEL, authorityErrors, checkGrant, PERMISSIONS, ROLES, type Audience, type User,
@@ -99,7 +100,7 @@ export function GrantDialog({ state, me, users, target, onDone, onClose }: Props
                   Works for
                   <select value={audience} onChange={(e) => { setAudience(e.target.value as Audience); setRoleId(''); }}>
                     <option value="operator">The operator</option>
-                    <option value="ws">Williams, Stanley &amp; Co.</option>
+                    <option value="ws">{BRAND.firm}</option>
                     <option value="external">Outside (auditor, investor)</option>
                   </select>
                 </label>
@@ -116,7 +117,7 @@ export function GrantDialog({ state, me, users, target, onDone, onClose }: Props
                         </optgroup>
                       ))}
                     </select>
-                    <span className="hint">Linking it lets Preshift Rota stop them approving their own hours.</span>
+                    <span className="hint">Linking it lets {BRAND.product} stop them approving their own hours.</span>
                   </label>
                 )}
                 {existing && <p className="bad-text span2">There is already an account for this email: {existing.name}. Open them and grant a role instead.</p>}

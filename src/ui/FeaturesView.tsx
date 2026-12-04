@@ -1,3 +1,4 @@
+import { BRAND } from '../brand';
 import { useEffect, useMemo, useState } from 'react';
 import { CORE_TABS, FEATURES, featureOf, type FeatureDef, type FeatureGroup } from '../engine/features';
 import type { RotaState } from '../engine/types';
@@ -117,7 +118,7 @@ export function FeaturesView({ state, onChanged, onOpen }: { state: RotaState; o
           <div>
             <h2>Features</h2>
             <p className="muted small">
-              Choose which parts of Preshift Rota your organisation uses. A feature switched off leaves the bar for everyone, whatever their roles, so
+              Choose which parts of {BRAND.product} your organisation uses. A feature switched off leaves the bar for everyone, whatever their roles, so
               each team sees only what it works with. Nothing is deleted: records stay, the law still applies, and switching a feature back on
               restores it as it was. Who may do what is set on the{' '}
               <button type="button" className="link" onClick={() => onOpen('access')}>Access</button> tab, not here.

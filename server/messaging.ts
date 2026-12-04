@@ -19,6 +19,7 @@ import {
 import { londonParts, type AppContext } from './context';
 import { emailSetting, noticeEmail, parseEmailSettings, sendMail } from './mail';
 import type { OrgData, Store } from './store';
+import { BRAND } from '../src/brand';
 
 export interface WhatsAppSettings {
   /** The WhatsApp Business phone number's id in Meta's Cloud API (digits). */
@@ -182,13 +183,13 @@ const cut = (s: string, max: number, more: string) => (s.length <= max ? s : `${
 
 export async function sendWhatsApp(fetcher: Fetch, cfg: WhatsAppSettings, to: string, text: string, freeText: boolean): Promise<Sent> {
   const message = freeText
-    ? { type: 'text', text: { body: cut(text, 4000, '(more in the Preshift Rota app)'), preview_url: false } }
+    ? { type: 'text', text: { body: cut(text, 4000, `(more in the ${BRAND.product} app)`), preview_url: false } }
     : {
         type: 'template',
         template: {
           name: cfg.template,
           language: { code: cfg.language },
-          components: [{ type: 'body', parameters: [{ type: 'text', text: cut(flat(text), 1000, '(more in the Preshift Rota app)') }] }],
+          components: [{ type: 'body', parameters: [{ type: 'text', text: cut(flat(text), 1000, `(more in the ${BRAND.product} app)`) }] }],
         },
       };
   try {
@@ -216,7 +217,7 @@ export async function sendSms(fetcher: Fetch, cfg: SmsSettings, to: string, text
         authorization: `Basic ${Buffer.from(`${cfg.accountSid}:${cfg.authToken}`).toString('base64')}`,
         'content-type': 'application/x-www-form-urlencoded',
       },
-      body: new URLSearchParams({ To: to, From: cfg.from, Body: cut(text, 1500, '(more in the Preshift Rota app)') }).toString(),
+      body: new URLSearchParams({ To: to, From: cfg.from, Body: cut(text, 1500, `(more in the ${BRAND.product} app)`) }).toString(),
     });
     if (!res.ok) return { ok: false, detail: `Twilio refused it (${res.status})` };
     return { ok: true, providerId: (res.body as { sid?: string } | null)?.sid };
@@ -229,7 +230,7 @@ export async function sendSms(fetcher: Fetch, cfg: SmsSettings, to: string, text
 export async function postTeam(fetcher: Fetch, channel: TeamChannel, url: string, text: string, link: string | null): Promise<Sent> {
   const body =
     channel === 'slack'
-      ? { text: link ? `${text} <${link}|Open in Preshift Rota>` : text }
+      ? { text: link ? `${text} <${link}|Open in ${BRAND.product}>` : text }
       : {
           type: 'message',
           attachments: [
@@ -240,7 +241,7 @@ export async function postTeam(fetcher: Fetch, channel: TeamChannel, url: string
                 type: 'AdaptiveCard',
                 version: '1.4',
                 body: [{ type: 'TextBlock', text, wrap: true }],
-                ...(link ? { actions: [{ type: 'Action.OpenUrl', title: 'Open in Preshift Rota', url: link }] } : {}),
+                ...(link ? { actions: [{ type: 'Action.OpenUrl', title: `Open in ${BRAND.product}`, url: link }] } : {}),
               },
             },
           ],
@@ -469,7 +470,7 @@ export async function carryNotifications(ctx: Pick<AppContext, 'store' | 'fetch'
     const channel = reach.get(employeeId)?.channel;
     if (!employee || (channel !== 'whatsapp' && channel !== 'sms')) continue;
     const text = notes.map((n) => `${n.title}. ${n.body}`).join('\n');
-    const message = addMessage(org, directThread(org, employee, 'Preshift Rota', at), { at, from: { kind: 'system', name: 'Rota' }, body: text, via: 'app' });
+    const message = addMessage(org, directThread(org, employee, `${BRAND.product}`, at), { at, from: { kind: 'system', name: 'Rota' }, body: text, via: 'app' });
     message.deliveries = await deliverToStaff(out, employee, text, { subject: notes[0].title, urgent: notes.some((n) => n.urgent) });
     const carried = message.deliveries.find((d) => (d.channel === 'whatsapp' || d.channel === 'sms') && (d.status === 'sent' || d.status === 'held'));
     // Not carried (the provider refused it): left pending, so the email still goes.
